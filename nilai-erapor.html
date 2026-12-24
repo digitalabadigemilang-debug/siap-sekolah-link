@@ -1,0 +1,3493 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo SIAP Sekolah &middot; Nilai &amp; E-Rapor</title>
+<style>
+:root{--navy:#0A1F4D;--biru:#0B5ED7;--bt:#1590E8;--cyan:#22C7F5;--bg:#F3F7FC;--line:#D9E3F0;--txt:#14213D;--mut:#5B6B86;--ok:#13795B;--warn:#B45309;--err:#B42318}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
+.kepala{font-size:11px;color:var(--mut);padding:4px 16px;background:#fff;border-bottom:1px solid var(--line)}
+header{background:#fff;border-bottom:3px solid var(--biru);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.merek{display:flex;align-items:center;gap:10px}.merek img{height:44px;width:auto}
+.merek b{display:block;color:var(--navy);font-size:20px;line-height:1.1}.merek small{color:#1E73D8;font-size:12px}
+.prod{margin-left:auto;text-align:right}.prod b{color:var(--navy)}.prod small{display:block;color:var(--mut)}
+.pita{background:linear-gradient(90deg,var(--navy),var(--biru));color:#fff;font-size:12px;text-align:center;padding:5px 8px;letter-spacing:.2px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+nav button,.btn{border:1px solid var(--biru);background:#fff;color:var(--biru);border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+nav button.on,.btn.pri{background:var(--biru);color:#fff}.btn.ok{border-color:var(--ok);background:var(--ok);color:#fff}.btn.err{border-color:var(--err);color:var(--err)}
+main{max-width:1060px;margin:0 auto;padding:16px}
+.kartu{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+h1{font-size:21px;color:var(--navy);margin:4px 0 12px}h2{font-size:17px;color:var(--navy);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.angka{font-size:28px;font-weight:700;color:var(--navy)}.mut{color:var(--mut);font-size:13px}
+.bar{height:10px;background:#E6EDF7;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--biru),var(--cyan))}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#EEF4FB;color:var(--navy);font-weight:600}
+.tw{overflow-x:auto}.kosong{color:var(--err);font-weight:600}.lbl{display:inline-block;font-size:12px;border-radius:20px;padding:2px 8px;background:#E8F1FD;color:var(--biru)}
+.lbl.ok{background:#E3F5EE;color:var(--ok)}.lbl.warn{background:#FEF3E2;color:var(--warn)}.lbl.err{background:#FDECEA;color:var(--err)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}select,input{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end}
+#pesan{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;max-width:92vw;z-index:9}
+.peran{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.peran button{text-align:left;padding:12px;border-radius:10px}
+.rapor{border:2px solid var(--navy);padding:14px;border-radius:6px;background:#fff}.rapor h3{text-align:center;margin:0 0 6px;color:var(--navy)}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:18px}
+@media(max-width:600px){.prod{margin-left:0;text-align:left}.angka{font-size:24px}}
+header .brand img,header .merek img{height:46px!important;width:auto!important}header .brand b,header .merek b{color:#0A1F4D!important;font-weight:800!important;letter-spacing:.04em}header .brand small,header .merek small{color:#1E73D8!important}
+</style></head><body>
+<header><div class="merek"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAA+CAMAAACsn+1dAAAAkFBMVEWm3/Yro+su2v1jquHf7etz2vtsrOhJrelv0fUNVLsWctFT0fcdq/Q5neOJ1fGstfBC1/oZbrYMdv8o1v82d8oAPLEAAP9/f////7hqtLSGueM/P78AqqpBdMFhhb+qqqrF8/P+/v4Up/IPl+sYtvcAAAAo1/0HeNgjx/oDZ8wKiOQcxfwMhNwASLgBWcQkufXzYADeAAAAMHRSTlMV2OtiEQUGmGPr4Z4EsUoL1AMDBJ/+AQIDA0AEA31UA0MD/v7+AP3+/v7+/v3+/viTpQtuAAAFIklEQVR42p2X6XqjOgyGzZod0m3ambNibDBLwv3f3fkkG8ckmZy2/tGnSdCLdsmiujna/5fnuvrQe1E9OA9+FHutk2gntM7SbwDK50r/OrTbwRBi1kJ/GpBrLQ7jtm2VUhMhxPsXNChJfNX3bcsAqaZVCkPuOusOIM3x06pmcQvAiVaVFuUjDbx1ULdKorofRwcg+bqWUVLpH/n/miAyK46zBOAQQoircIvryH1AnOUd4QLoLeLHz99qkGZaryN62MqzEQGATpRoXab3AS9aF4fgWesFuQCMfX/4pfXzLSDbU+Rma70N/cga+K9A3LYH+Plp9rrwrk9308VfvTtRUkQqgNrQtiuhqzwAZHC9Ew9VYJ/pyrolCEyHg7TQf7xbgABubQZ1BXBRAzxNgOi9AiR/7jr8+lQSAG9fxxBXSwKlnoZj9It4nlPDy3dnnC0QOV5fFXFj5R1AsngKK4m9hnMzoVPk9gKwOZ3Om6QqRbpq4mFYaCAlnKRJvIhksyugBRcnE2YFNiC8nVcwYdvKGeAIFCa8VK8pK5q42bnPAu2h8xYA0A4NAc7nUXmCUtG60vuMsoK9b5ohtj1lT67wGkB8iuOYAPSNR0TrDyqYOSsAMNAPbQk+EWiRCT+O13cKujUewAg1xO7tPivqenD2TRSVXDDivOkkiTdxnHpA19YTi7uskEsA9RTKC3Jt0lpxAlw0gINHylDKCuMdygD+MDcEQHbNfEINKMT9uEqLowliWssLAMU5AnERv9GAEJNZhNQB6D8qBLjKNMb8FjBKiJtrgFOAAPSAWQACE7pWEt3MAEuIKM/ZGTAANHogADQAJI6AlGF5YzyAkooqjRXoJQVzAYiPRSVSmxyj4cCEADXB6RzViWJwIx83CHsqdI5qXU3uy0CFaYcOjGlEeUW97gqAEkE1Z3BiisDGcRMSrAFUFELQiEdPsgB1Aai2e6VGCMCuiS+RdSrQKJITZTZVkM1KAsxONCP77bUEIArlLUDSECEJcyzQEqhDhCo0prY1edpGMGFzcg60gMYo5JwD4I3svyVAupruJOfB5vR2QSDqNfJllkeR1x7Arh0aNbrGJhtbzugsp7eNNQSuRdcJFLCAegYMJl6N3Njamn1pNeDDFb6jeo/Q0u8BJOQpMAcA6smWxAWAv930r672jJCzBSbUgDIDAhrDag7nbAIRXKcXOfc+5RTwAIgjaTFCqV+YW8AGADiGEFmeYgxMNuoeQM2GZ1hk1DTdAZwZ0G2p6+SY9GJHpW1cFA4Fut0LDQoCPwK0257GArqnLpCixpA8JTV9g07PpqklYLsAoCv1NJj2qLH1sWlsJ9zv7aBwNTWrEB/h1L83gQ9sa+xrjMaSLY7dZgWvRNLng5dfs1+SzZlVmDujXw0yVCI2zJwKOpL1dUkcuR9UZamrv8gCDxiJwIhMUFx5ui9T2gwN9QOoJtxe/HoOTWAC+26fu+VgkdLKzrpMuBXnHyDK1y4E8OPoibTx83K2APC0FYstDV9wd10A8OzhMNLCuATEyIosu9oTfz5Rd22XADyN2lsCoFZKzrldNKn7JVSsYwCQbQiAVdN6sTAvd+X8HeEe+/63AEm7UxbKXy3bpduFAhNCAO9OmXi47iN3sDHX9Y0GlBnFnfvX7Y2FczOau4BqHcHunZ+7M4k//TCYAbaixKevfbxZXgBcXCL90r0xg74rSlrs9yN3iC/fXDFUi2hQLV9SRPqNq2/JY5WMfxLfujvbK9xj8ar6Dwsi6N4iZHAAAAAAAElFTkSuQmCC" alt="Logo Dibgi PT Digital Abadi Gemilang"><div><b>DIBGI</b><small>PT Digital Abadi Gemilang</small></div></div>
+<div class="prod"><b>SIAP Sekolah</b> · Nilai &amp; E-Rapor<small>SMA Contoh Nusantara (fiktif) · Ganjil 2026/2027</small></div></header>
+<div class="pita">DEMO &middot; data fiktif &middot; tampilan akhir dapat berbeda</div>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="pesan"></div>
+<template id="catatan"></template>
+<footer>SIAP Sekolah oleh DIBGI · Halaman demo · PT Digital Abadi Gemilang · WhatsApp <a href="https://wa.me/6281197300300">081197300300</a><br>Hitungan nilai oleh rumus di kode (bukan AI). Data fiktif berlabel contoh. Tata letak rapor wajib dicek ke format resmi e-Rapor SMA terbaru.</footer>
+<script>
+var DATA={
+ "sekolah": "SMA Contoh Nusantara (fiktif)",
+ "semester": "Ganjil 2026/2027",
+ "hari_ini": "2026-12-03",
+ "tenggat_nilai": "2026-12-12",
+ "tenggat_rapor": "2026-12-19",
+ "bobot": {
+  "slm": 60,
+  "sas": 40
+ },
+ "kktp": 75,
+ "kelas": [
+  {
+   "id": "X-1",
+   "wali_kelas": "Ibu Ratna Wijayanti"
+  },
+  {
+   "id": "XI-2",
+   "wali_kelas": "Bpk. Hendra Saputra"
+  }
+ ],
+ "mapel": [
+  {
+   "id": "MTK",
+   "nama": "Matematika",
+   "tp": [
+    "menyelesaikan persamaan dan pertidaksamaan linear",
+    "menganalisis fungsi kuadrat",
+    "menafsirkan data statistika"
+   ]
+  },
+  {
+   "id": "BIN",
+   "nama": "Bahasa Indonesia",
+   "tp": [
+    "menyimpulkan gagasan teks eksposisi",
+    "menulis teks laporan hasil observasi",
+    "menyajikan pendapat dalam diskusi"
+   ]
+  },
+  {
+   "id": "BIG",
+   "nama": "Bahasa Inggris",
+   "tp": [
+    "memahami teks deskriptif",
+    "menulis surel resmi sederhana",
+    "berbicara dalam presentasi singkat"
+   ]
+  },
+  {
+   "id": "FIS",
+   "nama": "Fisika",
+   "tp": [
+    "menganalisis gerak lurus",
+    "menerapkan hukum Newton",
+    "melakukan pengukuran dan menghitung ketidakpastian"
+   ]
+  }
+ ],
+ "guru": [
+  {
+   "id": "G1",
+   "nama": "Bpk. Agus Pratama",
+   "ajar": [
+    [
+     "X-1",
+     "MTK"
+    ]
+   ]
+  },
+  {
+   "id": "G2",
+   "nama": "Bpk. Rudi Hartono",
+   "ajar": [
+    [
+     "XI-2",
+     "MTK"
+    ]
+   ]
+  },
+  {
+   "id": "G3",
+   "nama": "Ibu Dewi Anggraini",
+   "ajar": [
+    [
+     "X-1",
+     "BIN"
+    ],
+    [
+     "XI-2",
+     "BIN"
+    ]
+   ]
+  },
+  {
+   "id": "G4",
+   "nama": "Ibu Maya Sari",
+   "ajar": [
+    [
+     "X-1",
+     "BIG"
+    ],
+    [
+     "XI-2",
+     "BIG"
+    ]
+   ]
+  },
+  {
+   "id": "G5",
+   "nama": "Bpk. Yusuf Hidayat",
+   "ajar": [
+    [
+     "X-1",
+     "FIS"
+    ],
+    [
+     "XI-2",
+     "FIS"
+    ]
+   ]
+  }
+ ],
+ "siswa": [
+  {
+   "id": "S01",
+   "nama": "Adit Saputra (contoh)",
+   "kelas": "X-1",
+   "wali": "W01",
+   "nama_wali": "Bpk. Slamet (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S02",
+   "nama": "Bella Kusuma (contoh)",
+   "kelas": "X-1",
+   "wali": "W02",
+   "nama_wali": "Ibu Ani (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S03",
+   "nama": "Candra Wibowo (contoh)",
+   "kelas": "X-1",
+   "wali": "W03",
+   "nama_wali": "Bpk. Joko (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S04",
+   "nama": "Dina Maharani (contoh)",
+   "kelas": "X-1",
+   "wali": "W04",
+   "nama_wali": "Ibu Rina (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S05",
+   "nama": "Eko Prasetyo (contoh)",
+   "kelas": "X-1",
+   "wali": "W05",
+   "nama_wali": "Bpk. Darto (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S06",
+   "nama": "Fajar Ramadhan (contoh)",
+   "kelas": "X-1",
+   "wali": "W06",
+   "nama_wali": "Ibu Sri (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S07",
+   "nama": "Gita Puspita (contoh)",
+   "kelas": "X-1",
+   "wali": "W07",
+   "nama_wali": "Bpk. Heru (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S08",
+   "nama": "Hana Lestari (contoh)",
+   "kelas": "X-1",
+   "wali": "W08",
+   "nama_wali": "Ibu Yuni (contoh)",
+   "status": "mutasi",
+   "tgl_mutasi": "2026-11-18"
+  },
+  {
+   "id": "S09",
+   "nama": "Irfan Hakim (contoh)",
+   "kelas": "X-1",
+   "wali": "W09",
+   "nama_wali": "Bpk. Bambang (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S10",
+   "nama": "Jihan Aulia (contoh)",
+   "kelas": "X-1",
+   "wali": "W10",
+   "nama_wali": "Ibu Tuti (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S11",
+   "nama": "Kevin Pratama (contoh)",
+   "kelas": "X-1",
+   "wali": "W11",
+   "nama_wali": "Bpk. Wahyu (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S12",
+   "nama": "Laras Ayuningtyas (contoh)",
+   "kelas": "X-1",
+   "wali": "W12",
+   "nama_wali": "Ibu Endah (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S13",
+   "nama": "Mira Anggraeni (contoh)",
+   "kelas": "X-1",
+   "wali": "W13",
+   "nama_wali": "Bpk. Agung (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S14",
+   "nama": "Nanda Firmansyah (contoh)",
+   "kelas": "X-1",
+   "wali": "W14",
+   "nama_wali": "Ibu Lilis (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S15",
+   "nama": "Oki Setiawan (contoh)",
+   "kelas": "X-1",
+   "wali": "W15",
+   "nama_wali": "Bpk. Sugeng (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S16",
+   "nama": "Putri Rahayu (contoh)",
+   "kelas": "X-1",
+   "wali": "W16",
+   "nama_wali": "Ibu Ratih (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S17",
+   "nama": "Qori Amalia (contoh)",
+   "kelas": "XI-2",
+   "wali": "W17",
+   "nama_wali": "Bpk. Mulyadi (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S18",
+   "nama": "Rafi Maulana (contoh)",
+   "kelas": "XI-2",
+   "wali": "W18",
+   "nama_wali": "Ibu Nur (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S19",
+   "nama": "Salsa Nabila (contoh)",
+   "kelas": "XI-2",
+   "wali": "W19",
+   "nama_wali": "Bpk. Teguh (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S20",
+   "nama": "Tegar Wicaksono (contoh)",
+   "kelas": "XI-2",
+   "wali": "W20",
+   "nama_wali": "Ibu Wati (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S21",
+   "nama": "Umi Kalsum (contoh)",
+   "kelas": "XI-2",
+   "wali": "W21",
+   "nama_wali": "Bpk. Rahmat (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S22",
+   "nama": "Vino Ardiansyah (contoh)",
+   "kelas": "XI-2",
+   "wali": "W22",
+   "nama_wali": "Ibu Siti (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S23",
+   "nama": "Wulan Sari (contoh)",
+   "kelas": "XI-2",
+   "wali": "W23",
+   "nama_wali": "Bpk. Yanto (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S24",
+   "nama": "Yoga Permana (contoh)",
+   "kelas": "XI-2",
+   "wali": "W24",
+   "nama_wali": "Ibu Dwi (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S25",
+   "nama": "Zahra Fitriani (contoh)",
+   "kelas": "XI-2",
+   "wali": "W25",
+   "nama_wali": "Bpk. Hasan (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S26",
+   "nama": "Arga Nugroho (contoh)",
+   "kelas": "XI-2",
+   "wali": "W26",
+   "nama_wali": "Ibu Fitri (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S27",
+   "nama": "Bunga Melati (contoh)",
+   "kelas": "XI-2",
+   "wali": "W27",
+   "nama_wali": "Bpk. Arif (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S28",
+   "nama": "Cahyo Utomo (contoh)",
+   "kelas": "XI-2",
+   "wali": "W28",
+   "nama_wali": "Ibu Indah (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S29",
+   "nama": "Dewi Safitri (contoh)",
+   "kelas": "XI-2",
+   "wali": "W29",
+   "nama_wali": "Bpk. Budi (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S30",
+   "nama": "Elang Prakoso (contoh)",
+   "kelas": "XI-2",
+   "wali": "W30",
+   "nama_wali": "Ibu Lina (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S31",
+   "nama": "Fani Oktavia (contoh)",
+   "kelas": "XI-2",
+   "wali": "W31",
+   "nama_wali": "Bpk. Eka (contoh)",
+   "status": "aktif"
+  },
+  {
+   "id": "S32",
+   "nama": "Galih Santoso (contoh)",
+   "kelas": "XI-2",
+   "wali": "W32",
+   "nama_wali": "Ibu Mega (contoh)",
+   "status": "aktif"
+  }
+ ],
+ "nilai": [
+  {
+   "siswa": "S01",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 80
+  },
+  {
+   "siswa": "S01",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 85
+  },
+  {
+   "siswa": "S01",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 90
+  },
+  {
+   "siswa": "S01",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 78
+  },
+  {
+   "siswa": "S01",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 92
+  },
+  {
+   "siswa": "S01",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 75
+  },
+  {
+   "siswa": "S01",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 92
+  },
+  {
+   "siswa": "S01",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 94
+  },
+  {
+   "siswa": "S01",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 73
+  },
+  {
+   "siswa": "S01",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 94
+  },
+  {
+   "siswa": "S01",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 95
+  },
+  {
+   "siswa": "S01",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 77
+  },
+  {
+   "siswa": "S01",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 62
+  },
+  {
+   "siswa": "S01",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 62
+  },
+  {
+   "siswa": "S01",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 85
+  },
+  {
+   "siswa": "S01",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 89
+  },
+  {
+   "siswa": "S02",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 66
+  },
+  {
+   "siswa": "S02",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 71
+  },
+  {
+   "siswa": "S02",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 76
+  },
+  {
+   "siswa": "S02",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 76
+  },
+  {
+   "siswa": "S02",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 70
+  },
+  {
+   "siswa": "S02",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 88
+  },
+  {
+   "siswa": "S02",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S02",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 81
+  },
+  {
+   "siswa": "S02",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 64
+  },
+  {
+   "siswa": "S02",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 83
+  },
+  {
+   "siswa": "S02",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 96
+  },
+  {
+   "siswa": "S02",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 93
+  },
+  {
+   "siswa": "S02",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 69
+  },
+  {
+   "siswa": "S02",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 85
+  },
+  {
+   "siswa": "S02",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 63
+  },
+  {
+   "siswa": "S02",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 71
+  },
+  {
+   "siswa": "S03",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 70
+  },
+  {
+   "siswa": "S03",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 75
+  },
+  {
+   "siswa": "S03",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 80
+  },
+  {
+   "siswa": "S03",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 85
+  },
+  {
+   "siswa": "S03",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 72
+  },
+  {
+   "siswa": "S03",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 83
+  },
+  {
+   "siswa": "S03",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 87
+  },
+  {
+   "siswa": "S03",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 93
+  },
+  {
+   "siswa": "S03",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 71
+  },
+  {
+   "siswa": "S03",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 73
+  },
+  {
+   "siswa": "S03",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 64
+  },
+  {
+   "siswa": "S03",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 92
+  },
+  {
+   "siswa": "S03",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 77
+  },
+  {
+   "siswa": "S03",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 66
+  },
+  {
+   "siswa": "S03",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S03",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 75
+  },
+  {
+   "siswa": "S04",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 66
+  },
+  {
+   "siswa": "S04",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 69
+  },
+  {
+   "siswa": "S04",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 92
+  },
+  {
+   "siswa": "S04",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 86
+  },
+  {
+   "siswa": "S04",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 70
+  },
+  {
+   "siswa": "S04",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 70
+  },
+  {
+   "siswa": "S04",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 71
+  },
+  {
+   "siswa": "S04",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 78
+  },
+  {
+   "siswa": "S04",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 88
+  },
+  {
+   "siswa": "S04",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 80
+  },
+  {
+   "siswa": "S04",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 85
+  },
+  {
+   "siswa": "S04",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 90
+  },
+  {
+   "siswa": "S04",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 94
+  },
+  {
+   "siswa": "S04",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 86
+  },
+  {
+   "siswa": "S04",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 82
+  },
+  {
+   "siswa": "S04",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 93
+  },
+  {
+   "siswa": "S05",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 81
+  },
+  {
+   "siswa": "S05",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 82
+  },
+  {
+   "siswa": "S05",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 84
+  },
+  {
+   "siswa": "S05",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 70
+  },
+  {
+   "siswa": "S05",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 72
+  },
+  {
+   "siswa": "S05",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 93
+  },
+  {
+   "siswa": "S05",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 62
+  },
+  {
+   "siswa": "S05",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 93
+  },
+  {
+   "siswa": "S05",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 66
+  },
+  {
+   "siswa": "S05",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 95
+  },
+  {
+   "siswa": "S05",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 76
+  },
+  {
+   "siswa": "S05",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 82
+  },
+  {
+   "siswa": "S05",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 69
+  },
+  {
+   "siswa": "S05",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 73
+  },
+  {
+   "siswa": "S05",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 72
+  },
+  {
+   "siswa": "S05",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 84
+  },
+  {
+   "siswa": "S06",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 83
+  },
+  {
+   "siswa": "S06",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 84
+  },
+  {
+   "siswa": "S06",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 81
+  },
+  {
+   "siswa": "S06",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 77
+  },
+  {
+   "siswa": "S06",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 68
+  },
+  {
+   "siswa": "S06",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 72
+  },
+  {
+   "siswa": "S06",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 66
+  },
+  {
+   "siswa": "S06",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 73
+  },
+  {
+   "siswa": "S06",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 89
+  },
+  {
+   "siswa": "S06",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 85
+  },
+  {
+   "siswa": "S06",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 72
+  },
+  {
+   "siswa": "S06",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 64
+  },
+  {
+   "siswa": "S06",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 83
+  },
+  {
+   "siswa": "S06",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 84
+  },
+  {
+   "siswa": "S06",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 85
+  },
+  {
+   "siswa": "S06",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 87
+  },
+  {
+   "siswa": "S07",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 62
+  },
+  {
+   "siswa": "S07",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 84
+  },
+  {
+   "siswa": "S07",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 93
+  },
+  {
+   "siswa": "S07",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 94
+  },
+  {
+   "siswa": "S07",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 80
+  },
+  {
+   "siswa": "S07",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 80
+  },
+  {
+   "siswa": "S07",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 80
+  },
+  {
+   "siswa": "S07",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 77
+  },
+  {
+   "siswa": "S07",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 66
+  },
+  {
+   "siswa": "S07",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 90
+  },
+  {
+   "siswa": "S07",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 88
+  },
+  {
+   "siswa": "S07",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 92
+  },
+  {
+   "siswa": "S07",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 65
+  },
+  {
+   "siswa": "S07",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 80
+  },
+  {
+   "siswa": "S07",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 65
+  },
+  {
+   "siswa": "S07",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 78
+  },
+  {
+   "siswa": "S08",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 80
+  },
+  {
+   "siswa": "S09",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 64
+  },
+  {
+   "siswa": "S09",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 88
+  },
+  {
+   "siswa": "S09",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 77
+  },
+  {
+   "siswa": "S09",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 72
+  },
+  {
+   "siswa": "S09",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 87
+  },
+  {
+   "siswa": "S09",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 66
+  },
+  {
+   "siswa": "S09",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 83
+  },
+  {
+   "siswa": "S09",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 71
+  },
+  {
+   "siswa": "S09",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 71
+  },
+  {
+   "siswa": "S09",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 92
+  },
+  {
+   "siswa": "S09",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 65
+  },
+  {
+   "siswa": "S09",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 78
+  },
+  {
+   "siswa": "S09",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 80
+  },
+  {
+   "siswa": "S09",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 80
+  },
+  {
+   "siswa": "S09",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 80
+  },
+  {
+   "siswa": "S09",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 81
+  },
+  {
+   "siswa": "S10",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 79
+  },
+  {
+   "siswa": "S10",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 80
+  },
+  {
+   "siswa": "S10",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 81
+  },
+  {
+   "siswa": "S10",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 76
+  },
+  {
+   "siswa": "S10",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 89
+  },
+  {
+   "siswa": "S10",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 93
+  },
+  {
+   "siswa": "S10",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 92
+  },
+  {
+   "siswa": "S10",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 81
+  },
+  {
+   "siswa": "S10",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 70
+  },
+  {
+   "siswa": "S10",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 96
+  },
+  {
+   "siswa": "S10",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 79
+  },
+  {
+   "siswa": "S10",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 70
+  },
+  {
+   "siswa": "S10",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 62
+  },
+  {
+   "siswa": "S10",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 86
+  },
+  {
+   "siswa": "S10",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 70
+  },
+  {
+   "siswa": "S10",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 63
+  },
+  {
+   "siswa": "S11",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 78
+  },
+  {
+   "siswa": "S11",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 82
+  },
+  {
+   "siswa": "S11",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 77
+  },
+  {
+   "siswa": "S11",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 88
+  },
+  {
+   "siswa": "S11",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 78
+  },
+  {
+   "siswa": "S11",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 87
+  },
+  {
+   "siswa": "S11",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 70
+  },
+  {
+   "siswa": "S11",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 70
+  },
+  {
+   "siswa": "S11",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 85
+  },
+  {
+   "siswa": "S11",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 85
+  },
+  {
+   "siswa": "S11",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 85
+  },
+  {
+   "siswa": "S11",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 86
+  },
+  {
+   "siswa": "S11",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 73
+  },
+  {
+   "siswa": "S11",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 63
+  },
+  {
+   "siswa": "S11",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 90
+  },
+  {
+   "siswa": "S11",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 71
+  },
+  {
+   "siswa": "S12",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 66
+  },
+  {
+   "siswa": "S12",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 69
+  },
+  {
+   "siswa": "S12",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 80
+  },
+  {
+   "siswa": "S12",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 70
+  },
+  {
+   "siswa": "S12",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 81
+  },
+  {
+   "siswa": "S12",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 82
+  },
+  {
+   "siswa": "S12",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 83
+  },
+  {
+   "siswa": "S12",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 81
+  },
+  {
+   "siswa": "S12",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 93
+  },
+  {
+   "siswa": "S12",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 76
+  },
+  {
+   "siswa": "S12",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 72
+  },
+  {
+   "siswa": "S12",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 73
+  },
+  {
+   "siswa": "S12",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 73
+  },
+  {
+   "siswa": "S12",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 86
+  },
+  {
+   "siswa": "S12",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S12",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 64
+  },
+  {
+   "siswa": "S13",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 94
+  },
+  {
+   "siswa": "S13",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 65
+  },
+  {
+   "siswa": "S13",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 62
+  },
+  {
+   "siswa": "S13",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 86
+  },
+  {
+   "siswa": "S13",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 91
+  },
+  {
+   "siswa": "S13",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 66
+  },
+  {
+   "siswa": "S13",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 87
+  },
+  {
+   "siswa": "S13",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 73
+  },
+  {
+   "siswa": "S13",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 76
+  },
+  {
+   "siswa": "S13",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 78
+  },
+  {
+   "siswa": "S13",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 82
+  },
+  {
+   "siswa": "S13",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 80
+  },
+  {
+   "siswa": "S13",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 82
+  },
+  {
+   "siswa": "S13",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 84
+  },
+  {
+   "siswa": "S13",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 76
+  },
+  {
+   "siswa": "S14",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 85
+  },
+  {
+   "siswa": "S14",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 86
+  },
+  {
+   "siswa": "S14",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 87
+  },
+  {
+   "siswa": "S14",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 81
+  },
+  {
+   "siswa": "S14",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 68
+  },
+  {
+   "siswa": "S14",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 96
+  },
+  {
+   "siswa": "S14",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 65
+  },
+  {
+   "siswa": "S14",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 94
+  },
+  {
+   "siswa": "S14",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 82
+  },
+  {
+   "siswa": "S14",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 95
+  },
+  {
+   "siswa": "S14",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 81
+  },
+  {
+   "siswa": "S14",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 80
+  },
+  {
+   "siswa": "S14",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 95
+  },
+  {
+   "siswa": "S14",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S14",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 66
+  },
+  {
+   "siswa": "S15",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 90
+  },
+  {
+   "siswa": "S15",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 90
+  },
+  {
+   "siswa": "S15",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 90
+  },
+  {
+   "siswa": "S15",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 81
+  },
+  {
+   "siswa": "S15",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 82
+  },
+  {
+   "siswa": "S15",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 88
+  },
+  {
+   "siswa": "S15",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 68
+  },
+  {
+   "siswa": "S15",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 66
+  },
+  {
+   "siswa": "S15",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 66
+  },
+  {
+   "siswa": "S15",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 90
+  },
+  {
+   "siswa": "S15",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 94
+  },
+  {
+   "siswa": "S15",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 63
+  },
+  {
+   "siswa": "S15",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 90
+  },
+  {
+   "siswa": "S15",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 92
+  },
+  {
+   "siswa": "S15",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 95
+  },
+  {
+   "siswa": "S16",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 70
+  },
+  {
+   "siswa": "S16",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 71
+  },
+  {
+   "siswa": "S16",
+   "mapel": "MTK",
+   "komp": "SLM3",
+   "nilai": 72
+  },
+  {
+   "siswa": "S16",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 81
+  },
+  {
+   "siswa": "S16",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 76
+  },
+  {
+   "siswa": "S16",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 63
+  },
+  {
+   "siswa": "S16",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 65
+  },
+  {
+   "siswa": "S16",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 89
+  },
+  {
+   "siswa": "S16",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 64
+  },
+  {
+   "siswa": "S16",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 77
+  },
+  {
+   "siswa": "S16",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 79
+  },
+  {
+   "siswa": "S16",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 87
+  },
+  {
+   "siswa": "S16",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 89
+  },
+  {
+   "siswa": "S16",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 91
+  },
+  {
+   "siswa": "S16",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 77
+  },
+  {
+   "siswa": "S17",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 87
+  },
+  {
+   "siswa": "S17",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 86
+  },
+  {
+   "siswa": "S17",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 82
+  },
+  {
+   "siswa": "S17",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 93
+  },
+  {
+   "siswa": "S17",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 76
+  },
+  {
+   "siswa": "S17",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 67
+  },
+  {
+   "siswa": "S17",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 64
+  },
+  {
+   "siswa": "S17",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 92
+  },
+  {
+   "siswa": "S17",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 73
+  },
+  {
+   "siswa": "S17",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 93
+  },
+  {
+   "siswa": "S17",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 85
+  },
+  {
+   "siswa": "S17",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 77
+  },
+  {
+   "siswa": "S17",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 77
+  },
+  {
+   "siswa": "S17",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 76
+  },
+  {
+   "siswa": "S17",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 75
+  },
+  {
+   "siswa": "S18",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 92
+  },
+  {
+   "siswa": "S18",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 93
+  },
+  {
+   "siswa": "S18",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 86
+  },
+  {
+   "siswa": "S18",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 71
+  },
+  {
+   "siswa": "S18",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 72
+  },
+  {
+   "siswa": "S18",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 73
+  },
+  {
+   "siswa": "S18",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 72
+  },
+  {
+   "siswa": "S18",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 72
+  },
+  {
+   "siswa": "S18",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 82
+  },
+  {
+   "siswa": "S18",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S18",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 81
+  },
+  {
+   "siswa": "S18",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 87
+  },
+  {
+   "siswa": "S18",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 71
+  },
+  {
+   "siswa": "S18",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 67
+  },
+  {
+   "siswa": "S18",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 73
+  },
+  {
+   "siswa": "S19",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 67
+  },
+  {
+   "siswa": "S19",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 95
+  },
+  {
+   "siswa": "S19",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 81
+  },
+  {
+   "siswa": "S19",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 86
+  },
+  {
+   "siswa": "S19",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 91
+  },
+  {
+   "siswa": "S19",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 68
+  },
+  {
+   "siswa": "S19",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 72
+  },
+  {
+   "siswa": "S19",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 79
+  },
+  {
+   "siswa": "S19",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 80
+  },
+  {
+   "siswa": "S19",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 80
+  },
+  {
+   "siswa": "S19",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 83
+  },
+  {
+   "siswa": "S19",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 74
+  },
+  {
+   "siswa": "S19",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 78
+  },
+  {
+   "siswa": "S19",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 67
+  },
+  {
+   "siswa": "S19",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 63
+  },
+  {
+   "siswa": "S20",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 82
+  },
+  {
+   "siswa": "S20",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 94
+  },
+  {
+   "siswa": "S20",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 78
+  },
+  {
+   "siswa": "S20",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 71
+  },
+  {
+   "siswa": "S20",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 94
+  },
+  {
+   "siswa": "S20",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S20",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 77
+  },
+  {
+   "siswa": "S20",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 75
+  },
+  {
+   "siswa": "S20",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 80
+  },
+  {
+   "siswa": "S20",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 85
+  },
+  {
+   "siswa": "S20",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 82
+  },
+  {
+   "siswa": "S20",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 91
+  },
+  {
+   "siswa": "S20",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 87
+  },
+  {
+   "siswa": "S20",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 89
+  },
+  {
+   "siswa": "S20",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 91
+  },
+  {
+   "siswa": "S21",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 79
+  },
+  {
+   "siswa": "S21",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 73
+  },
+  {
+   "siswa": "S21",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 86
+  },
+  {
+   "siswa": "S21",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 79
+  },
+  {
+   "siswa": "S21",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 68
+  },
+  {
+   "siswa": "S21",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S21",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 75
+  },
+  {
+   "siswa": "S21",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 64
+  },
+  {
+   "siswa": "S21",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 84
+  },
+  {
+   "siswa": "S21",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 85
+  },
+  {
+   "siswa": "S21",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 63
+  },
+  {
+   "siswa": "S21",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 72
+  },
+  {
+   "siswa": "S21",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 73
+  },
+  {
+   "siswa": "S21",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S21",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 72
+  },
+  {
+   "siswa": "S22",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 90
+  },
+  {
+   "siswa": "S22",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 90
+  },
+  {
+   "siswa": "S22",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 77
+  },
+  {
+   "siswa": "S22",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 82
+  },
+  {
+   "siswa": "S22",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 83
+  },
+  {
+   "siswa": "S22",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 84
+  },
+  {
+   "siswa": "S22",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 82
+  },
+  {
+   "siswa": "S22",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 81
+  },
+  {
+   "siswa": "S22",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 74
+  },
+  {
+   "siswa": "S22",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 91
+  },
+  {
+   "siswa": "S22",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 85
+  },
+  {
+   "siswa": "S22",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 62
+  },
+  {
+   "siswa": "S22",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 85
+  },
+  {
+   "siswa": "S22",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 72
+  },
+  {
+   "siswa": "S22",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 70
+  },
+  {
+   "siswa": "S23",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 89
+  },
+  {
+   "siswa": "S23",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 95
+  },
+  {
+   "siswa": "S23",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 65
+  },
+  {
+   "siswa": "S23",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 81
+  },
+  {
+   "siswa": "S23",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 74
+  },
+  {
+   "siswa": "S23",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 88
+  },
+  {
+   "siswa": "S23",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 87
+  },
+  {
+   "siswa": "S23",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 80
+  },
+  {
+   "siswa": "S23",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 81
+  },
+  {
+   "siswa": "S23",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 82
+  },
+  {
+   "siswa": "S23",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 83
+  },
+  {
+   "siswa": "S23",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 66
+  },
+  {
+   "siswa": "S23",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 67
+  },
+  {
+   "siswa": "S23",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 89
+  },
+  {
+   "siswa": "S23",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 74
+  },
+  {
+   "siswa": "S24",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 71
+  },
+  {
+   "siswa": "S24",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 65
+  },
+  {
+   "siswa": "S24",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 93
+  },
+  {
+   "siswa": "S24",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 95
+  },
+  {
+   "siswa": "S24",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 96
+  },
+  {
+   "siswa": "S24",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 93
+  },
+  {
+   "siswa": "S24",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 92
+  },
+  {
+   "siswa": "S24",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 83
+  },
+  {
+   "siswa": "S24",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 71
+  },
+  {
+   "siswa": "S24",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 79
+  },
+  {
+   "siswa": "S24",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 71
+  },
+  {
+   "siswa": "S24",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 80
+  },
+  {
+   "siswa": "S24",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 81
+  },
+  {
+   "siswa": "S24",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 82
+  },
+  {
+   "siswa": "S24",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 74
+  },
+  {
+   "siswa": "S25",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 66
+  },
+  {
+   "siswa": "S25",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 66
+  },
+  {
+   "siswa": "S25",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 73
+  },
+  {
+   "siswa": "S25",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 94
+  },
+  {
+   "siswa": "S25",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 68
+  },
+  {
+   "siswa": "S25",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S25",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 85
+  },
+  {
+   "siswa": "S25",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 79
+  },
+  {
+   "siswa": "S25",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 84
+  },
+  {
+   "siswa": "S25",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 65
+  },
+  {
+   "siswa": "S25",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 72
+  },
+  {
+   "siswa": "S25",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 64
+  },
+  {
+   "siswa": "S25",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 93
+  },
+  {
+   "siswa": "S25",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 79
+  },
+  {
+   "siswa": "S25",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 87
+  },
+  {
+   "siswa": "S26",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 72
+  },
+  {
+   "siswa": "S26",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 64
+  },
+  {
+   "siswa": "S26",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 68
+  },
+  {
+   "siswa": "S26",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 76
+  },
+  {
+   "siswa": "S26",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 84
+  },
+  {
+   "siswa": "S26",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 96
+  },
+  {
+   "siswa": "S26",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 78
+  },
+  {
+   "siswa": "S26",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 88
+  },
+  {
+   "siswa": "S26",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 74
+  },
+  {
+   "siswa": "S26",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S26",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 95
+  },
+  {
+   "siswa": "S26",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 89
+  },
+  {
+   "siswa": "S26",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 67
+  },
+  {
+   "siswa": "S26",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 82
+  },
+  {
+   "siswa": "S26",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 76
+  },
+  {
+   "siswa": "S27",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 75
+  },
+  {
+   "siswa": "S27",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 94
+  },
+  {
+   "siswa": "S27",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 64
+  },
+  {
+   "siswa": "S27",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 84
+  },
+  {
+   "siswa": "S27",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 96
+  },
+  {
+   "siswa": "S27",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 73
+  },
+  {
+   "siswa": "S27",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 63
+  },
+  {
+   "siswa": "S27",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 85
+  },
+  {
+   "siswa": "S27",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 93
+  },
+  {
+   "siswa": "S27",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 92
+  },
+  {
+   "siswa": "S27",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 72
+  },
+  {
+   "siswa": "S27",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 90
+  },
+  {
+   "siswa": "S27",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 63
+  },
+  {
+   "siswa": "S27",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 79
+  },
+  {
+   "siswa": "S27",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 65
+  },
+  {
+   "siswa": "S28",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 75
+  },
+  {
+   "siswa": "S28",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 96
+  },
+  {
+   "siswa": "S28",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 69
+  },
+  {
+   "siswa": "S28",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 81
+  },
+  {
+   "siswa": "S28",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 86
+  },
+  {
+   "siswa": "S28",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 75
+  },
+  {
+   "siswa": "S28",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 91
+  },
+  {
+   "siswa": "S28",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 85
+  },
+  {
+   "siswa": "S28",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 62
+  },
+  {
+   "siswa": "S28",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 84
+  },
+  {
+   "siswa": "S28",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 73
+  },
+  {
+   "siswa": "S28",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 78
+  },
+  {
+   "siswa": "S28",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 63
+  },
+  {
+   "siswa": "S28",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 86
+  },
+  {
+   "siswa": "S28",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 72
+  },
+  {
+   "siswa": "S29",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 73
+  },
+  {
+   "siswa": "S29",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 96
+  },
+  {
+   "siswa": "S29",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 94
+  },
+  {
+   "siswa": "S29",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 88
+  },
+  {
+   "siswa": "S29",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 75
+  },
+  {
+   "siswa": "S29",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 76
+  },
+  {
+   "siswa": "S29",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 94
+  },
+  {
+   "siswa": "S29",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 80
+  },
+  {
+   "siswa": "S29",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 90
+  },
+  {
+   "siswa": "S29",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 85
+  },
+  {
+   "siswa": "S29",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 67
+  },
+  {
+   "siswa": "S29",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 77
+  },
+  {
+   "siswa": "S29",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 87
+  },
+  {
+   "siswa": "S29",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 73
+  },
+  {
+   "siswa": "S29",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 84
+  },
+  {
+   "siswa": "S30",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 96
+  },
+  {
+   "siswa": "S30",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 85
+  },
+  {
+   "siswa": "S30",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 70
+  },
+  {
+   "siswa": "S30",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 63
+  },
+  {
+   "siswa": "S30",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 89
+  },
+  {
+   "siswa": "S30",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 63
+  },
+  {
+   "siswa": "S30",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 75
+  },
+  {
+   "siswa": "S30",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 68
+  },
+  {
+   "siswa": "S30",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 75
+  },
+  {
+   "siswa": "S30",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 96
+  },
+  {
+   "siswa": "S30",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 95
+  },
+  {
+   "siswa": "S30",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 85
+  },
+  {
+   "siswa": "S30",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 94
+  },
+  {
+   "siswa": "S30",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 80
+  },
+  {
+   "siswa": "S30",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 69
+  },
+  {
+   "siswa": "S31",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 72
+  },
+  {
+   "siswa": "S31",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 77
+  },
+  {
+   "siswa": "S31",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 89
+  },
+  {
+   "siswa": "S31",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 91
+  },
+  {
+   "siswa": "S31",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 93
+  },
+  {
+   "siswa": "S31",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 74
+  },
+  {
+   "siswa": "S31",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 75
+  },
+  {
+   "siswa": "S31",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 78
+  },
+  {
+   "siswa": "S31",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 73
+  },
+  {
+   "siswa": "S31",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 89
+  },
+  {
+   "siswa": "S31",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 86
+  },
+  {
+   "siswa": "S31",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 76
+  },
+  {
+   "siswa": "S31",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 93
+  },
+  {
+   "siswa": "S31",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 92
+  },
+  {
+   "siswa": "S31",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 78
+  },
+  {
+   "siswa": "S32",
+   "mapel": "MTK",
+   "komp": "SLM1",
+   "nilai": 64
+  },
+  {
+   "siswa": "S32",
+   "mapel": "MTK",
+   "komp": "SLM2",
+   "nilai": 96
+  },
+  {
+   "siswa": "S32",
+   "mapel": "MTK",
+   "komp": "SAS",
+   "nilai": 91
+  },
+  {
+   "siswa": "S32",
+   "mapel": "BIN",
+   "komp": "SLM1",
+   "nilai": 75
+  },
+  {
+   "siswa": "S32",
+   "mapel": "BIN",
+   "komp": "SLM2",
+   "nilai": 64
+  },
+  {
+   "siswa": "S32",
+   "mapel": "BIN",
+   "komp": "SLM3",
+   "nilai": 83
+  },
+  {
+   "siswa": "S32",
+   "mapel": "BIN",
+   "komp": "SAS",
+   "nilai": 90
+  },
+  {
+   "siswa": "S32",
+   "mapel": "BIG",
+   "komp": "SLM1",
+   "nilai": 81
+  },
+  {
+   "siswa": "S32",
+   "mapel": "BIG",
+   "komp": "SLM2",
+   "nilai": 70
+  },
+  {
+   "siswa": "S32",
+   "mapel": "BIG",
+   "komp": "SLM3",
+   "nilai": 76
+  },
+  {
+   "siswa": "S32",
+   "mapel": "BIG",
+   "komp": "SAS",
+   "nilai": 72
+  },
+  {
+   "siswa": "S32",
+   "mapel": "FIS",
+   "komp": "SLM1",
+   "nilai": 86
+  },
+  {
+   "siswa": "S32",
+   "mapel": "FIS",
+   "komp": "SLM2",
+   "nilai": 71
+  },
+  {
+   "siswa": "S32",
+   "mapel": "FIS",
+   "komp": "SLM3",
+   "nilai": 87
+  },
+  {
+   "siswa": "S32",
+   "mapel": "FIS",
+   "komp": "SAS",
+   "nilai": 64
+  }
+ ],
+ "arsip": [
+  {
+   "semester": "Genap 2025/2026",
+   "kelas": "X-2 (kini XI-2)",
+   "rapor": 16,
+   "koreksi_setelah_cetak": 2,
+   "terbit": "2026-06-26",
+   "tenggat": "2026-06-24"
+  }
+ ]
+};
+// SIAP Sekolah · logika nilai & e-rapor
+var L = (function () {
+  var KOMP = ["SLM1", "SLM2", "SLM3", "SAS"];
+  function pct(a, b) { return b ? Math.floor((2000 * a + b) / (2 * b)) / 10 : 0; }
+  function nilaiMap(st, sid, mid) {
+    var v = {};
+    st.data.nilai.forEach(function (n) { if (n.siswa === sid && n.mapel === mid) v[n.komp] = n.nilai; });
+    return v;
+  }
+  function na(st, sid, mid) {
+    var v = nilaiMap(st, sid, mid), slm = [];
+    ["SLM1", "SLM2", "SLM3"].forEach(function (k) { if (v[k] !== undefined) slm.push(v[k]); });
+    if (v.SAS === undefined || slm.length < 3) return null;
+    var S = slm.reduce(function (a, b) { return a + b; }, 0), n = slm.length;
+    var b = st.data.bobot, num = b.slm * S + b.sas * v.SAS * n, den = 100 * n;
+    return Math.floor((2 * num + den) / (2 * den));
+  }
+  function siswa(st, sid) { return st.data.siswa.filter(function (s) { return s.id === sid; })[0]; }
+  function mapel(st, mid) { return st.data.mapel.filter(function (m) { return m.id === mid; })[0]; }
+  function desk(st, sid, mid) {
+    var v = nilaiMap(st, sid, mid), s = siswa(st, sid), m = mapel(st, mid), tp = [v.SLM1, v.SLM2, v.SLM3];
+    if (tp.indexOf(undefined) >= 0) return null;
+    var hi = 0, lo = 0;
+    for (var i = 1; i < 3; i++) { if (tp[i] > tp[hi]) hi = i; if (tp[i] < tp[lo]) lo = i; }
+    var nm = s.nama.replace(" (contoh)", "");
+    var t = "Ananda " + nm + " menunjukkan penguasaan yang baik dalam " + m.tp[hi] + ".";
+    if (hi === lo) return t;
+    return t + (tp[lo] < st.data.kktp ? " Perlu bantuan dalam " : " Perlu penguatan dalam ") + m.tp[lo] + ".";
+  }
+  function aktif(st, kid) { return st.data.siswa.filter(function (s) { return s.kelas === kid && s.status === "aktif"; }); }
+  function progres(st, kid) {
+    var akt = aktif(st, kid), ids = {}; akt.forEach(function (s) { ids[s.id] = 1; });
+    var isi = 0, pm = {};
+    st.data.mapel.forEach(function (m) { pm[m.id] = [0, akt.length * 4]; });
+    st.data.nilai.forEach(function (n) { if (ids[n.siswa]) { isi++; pm[n.mapel][0]++; } });
+    var total = akt.length * st.data.mapel.length * 4;
+    return { terisi: isi, total: total, persen: pct(isi, total), permapel: pm, aktif: akt.length };
+  }
+  function rata(st, kid, mid) {
+    var vals = aktif(st, kid).map(function (s) { return na(st, s.id, mid); }).filter(function (x) { return x !== null; });
+    if (!vals.length) return [0, null];
+    var S = vals.reduce(function (a, b) { return a + b; }, 0);
+    return [vals.length, Math.floor((20 * S + vals.length) / (2 * vals.length)) / 10];
+  }
+  function hariKe(a, b) { return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000); }
+  function bolehGuru(st, gid, kid, mid) {
+    var g = st.data.guru.filter(function (x) { return x.id === gid; })[0];
+    return !!g && g.ajar.some(function (a) { return a[0] === kid && a[1] === mid; });
+  }
+  function log(st, siapa, aksi, rinci) { st.log.unshift({ no: st.log.length + 1, siapa: siapa, aksi: aksi, rinci: rinci }); }
+  // simpan nilai: validasi peran, rentang, input ganda, kunci
+  function simpan(st, gid, sid, mid, komp, nilai) {
+    var s = siswa(st, sid);
+    if (!s) return { ok: false, pesan: "Siswa tidak ditemukan" };
+    if (!bolehGuru(st, gid, s.kelas, mid)) { log(st, gid, "DITOLAK", "ubah nilai " + s.kelas + " " + mid + " (bukan kelas/mapel yang diampu)"); return { ok: false, pesan: "Ditolak: Anda tidak mengampu " + mid + " di kelas " + s.kelas }; }
+    if (s.status !== "aktif") return { ok: false, pesan: "Ditolak: siswa berstatus " + s.status + "; nilai dibekukan" };
+    if (st.rapor[s.kelas] !== "draf") return { ok: false, pesan: "Ditolak: rapor " + s.kelas + " sudah " + st.rapor[s.kelas] + ". Ajukan koreksi." };
+    if (KOMP.indexOf(komp) < 0) return { ok: false, pesan: "Komponen tidak dikenal" };
+    if (!/^\d{1,3}$/.test(String(nilai)) || +nilai > 100) return { ok: false, pesan: "Nilai harus bilangan bulat 0–100" };
+    var ada = st.data.nilai.filter(function (n) { return n.siswa === sid && n.mapel === mid && n.komp === komp; })[0];
+    if (ada) return { ok: false, pesan: "Input ganda: " + komp + " " + mid + " " + sid + " sudah terisi (" + ada.nilai + "). Ubah lewat tombol Ubah." };
+    st.data.nilai.push({ siswa: sid, mapel: mid, komp: komp, nilai: +nilai });
+    log(st, gid, "INPUT", sid + " " + mid + " " + komp + " = " + nilai);
+    return { ok: true, pesan: "Tersimpan" };
+  }
+  function ubah(st, gid, sid, mid, komp, nilai, alasan) {
+    var s = siswa(st, sid);
+    if (!bolehGuru(st, gid, s.kelas, mid)) return { ok: false, pesan: "Ditolak: bukan kelas/mapel yang diampu" };
+    if (st.rapor[s.kelas] !== "draf") return { ok: false, pesan: "Ditolak: rapor sudah " + st.rapor[s.kelas] + ". Ajukan koreksi." };
+    if (!/^\d{1,3}$/.test(String(nilai)) || +nilai > 100) return { ok: false, pesan: "Nilai harus bilangan bulat 0–100" };
+    if (!alasan) return { ok: false, pesan: "Alasan perubahan wajib diisi" };
+    var ada = st.data.nilai.filter(function (n) { return n.siswa === sid && n.mapel === mid && n.komp === komp; })[0];
+    if (!ada) return { ok: false, pesan: "Belum ada nilai" };
+    log(st, gid, "UBAH", sid + " " + mid + " " + komp + ": " + ada.nilai + " → " + nilai + " (" + alasan + ")");
+    ada.nilai = +nilai; return { ok: true, pesan: "Diubah" };
+  }
+  function ajukan(st, kid) {
+    var p = progres(st, kid);
+    if (st.rapor[kid] !== "draf") return { ok: false, pesan: "Status sekarang " + st.rapor[kid] };
+    if (p.terisi < p.total) return { ok: false, pesan: "Belum lengkap: " + (p.total - p.terisi) + " sel nilai kosong (" + p.persen + "%)" };
+    st.rapor[kid] = "diajukan"; log(st, "Wali kelas " + kid, "AJUKAN", "rapor " + kid + " diajukan ke kepala sekolah");
+    return { ok: true, pesan: "Diajukan" };
+  }
+  function setujui(st, kid) {
+    if (st.rapor[kid] !== "diajukan") return { ok: false, pesan: "Belum diajukan wali kelas" };
+    st.rapor[kid] = "terkunci"; log(st, "Kepala sekolah", "SETUJUI", "rapor " + kid + " disetujui dan dikunci");
+    return { ok: true, pesan: "Disetujui & dikunci" };
+  }
+  function kembalikan(st, kid, alasan) {
+    if (st.rapor[kid] !== "diajukan") return { ok: false, pesan: "Belum diajukan" };
+    st.rapor[kid] = "draf"; log(st, "Kepala sekolah", "KEMBALIKAN", "rapor " + kid + ": " + alasan); return { ok: true, pesan: "Dikembalikan" };
+  }
+  function mintaKoreksi(st, gid, sid, mid, komp, nilai, alasan) {
+    var s = siswa(st, sid);
+    if (!bolehGuru(st, gid, s.kelas, mid)) return { ok: false, pesan: "Ditolak: bukan kelas/mapel yang diampu" };
+    if (st.rapor[s.kelas] !== "terkunci") return { ok: false, pesan: "Rapor belum dikunci; ubah langsung" };
+    if (!alasan) return { ok: false, pesan: "Alasan koreksi wajib" };
+    st.koreksi.push({ id: "K" + (st.koreksi.length + 1), gid: gid, siswa: sid, mapel: mid, komp: komp, nilai: +nilai, alasan: alasan, status: "menunggu" });
+    log(st, gid, "MINTA KOREKSI", sid + " " + mid + " " + komp + " → " + nilai + " (" + alasan + ")");
+    return { ok: true, pesan: "Permintaan koreksi dikirim ke kepala sekolah" };
+  }
+  function setujuiKoreksi(st, kidK) {
+    var k = st.koreksi.filter(function (x) { return x.id === kidK; })[0];
+    if (!k || k.status !== "menunggu") return { ok: false, pesan: "Tidak ada" };
+    var n = st.data.nilai.filter(function (x) { return x.siswa === k.siswa && x.mapel === k.mapel && x.komp === k.komp; })[0];
+    var lama = n.nilai; n.nilai = k.nilai; k.status = "disetujui"; st.koreksiSetelahKunci++;
+    log(st, "Kepala sekolah", "KOREKSI DISETUJUI", k.siswa + " " + k.mapel + " " + k.komp + ": " + lama + " → " + k.nilai + "; rapor dicetak ulang (versi 2)");
+    return { ok: true, pesan: "Koreksi disetujui; versi rapor naik" };
+  }
+  function bolehWali(st, wid, sid) { var s = siswa(st, sid); return !!s && s.wali === wid; }
+  function bukaRaporWali(st, wid, sid) {
+    if (!bolehWali(st, wid, sid)) { log(st, wid, "DITOLAK", "mencoba membuka data " + sid); return { ok: false, pesan: "Ditolak: Anda hanya dapat melihat data anak Anda" }; }
+    var s = siswa(st, sid);
+    return { ok: true, rapor: st.rapor[s.kelas] === "terkunci" ? "terbit" : "belum terbit" };
+  }
+  function baru(data) {
+    return { data: JSON.parse(JSON.stringify(data)), rapor: { "X-1": "draf", "XI-2": "draf" }, log: [], koreksi: [], koreksiSetelahKunci: 0 };
+  }
+  return { KOMP: KOMP, pct: pct, na: na, desk: desk, progres: progres, rata: rata, hariKe: hariKe, simpan: simpan, ubah: ubah, ajukan: ajukan,
+    setujui: setujui, kembalikan: kembalikan, mintaKoreksi: mintaKoreksi, setujuiKoreksi: setujuiKoreksi, bukaRaporWali: bukaRaporWali,
+    bolehGuru: bolehGuru, aktif: aktif, siswa: siswa, mapel: mapel, baru: baru, nilaiMap: nilaiMap };
+})();
+if (typeof module !== "undefined") module.exports = L;
+
+var MODE="final";
+var st=L.baru(DATA),peran=null,layar="masuk",pilihSiswa="S01",wid="W01",gid="G1";
+var PERAN=[["tu","Tata Usaha","Pantau kelengkapan, mutasi, ekspor"],["guru","Guru mapel","Isi nilai SLM & SAS"],["wk1","Wali kelas X-1","Ibu Ratna Wijayanti"],["wk2","Wali kelas XI-2","Bpk. Hendra Saputra"],["ks","Kepala sekolah","Setujui rapor & koreksi"],["wm","Wali murid","Lihat nilai & rapor anak"]];
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function msg(t){var p=$("#pesan");p.textContent=t;p.style.display="block";clearTimeout(msg.t);msg.t=setTimeout(function(){p.style.display="none"},3200)}
+function lblStatus(s){return s==="terkunci"?'<span class="lbl ok">terkunci</span>':s==="diajukan"?'<span class="lbl warn">diajukan</span>':'<span class="lbl">draf</span>'}
+function navi(){var it=[["beranda","Beranda"]];
+ if(peran==="guru")it.push(["isi","Form nilai"]);
+ if(peran==="wk1"||peran==="wk2"||peran==="ks"||peran==="tu")it.push(["daftar","Daftar nilai"]),it.push(["rapor","Pratinjau rapor"]);
+ if(peran==="ks")it.push(["antrean","Antrean persetujuan"]);
+ it.push(["jejak","Jejak perubahan"]);
+ var h=peran?it.map(function(x){return '<button data-l="'+x[0]+'" class="'+(layar===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<button data-l="masuk">Ganti peran</button>':"";
+ $("#nav").innerHTML=h;}
+function kartuProgres(kid){var p=L.progres(st,kid),h='<div class="kartu"><h2>Kelas '+kid+' '+lblStatus(st.rapor[kid])+'</h2><div class="angka">'+p.persen.toFixed(1).replace(".",",")+'%</div><div class="bar"><i style="width:'+p.persen+'%"></i></div><div class="mut">'+p.terisi+' dari '+p.total+' sel nilai terisi · '+p.aktif+' siswa aktif</div><table><tr><th>Mapel</th><th>Terisi</th></tr>';
+ DATA.mapel.forEach(function(m){var x=p.permapel[m.id];h+='<tr><td>'+m.nama+'</td><td class="'+(x[0]<x[1]?"kosong":"")+'">'+x[0]+'/'+x[1]+'</td></tr>'});return h+'</table></div>'}
+function tenggat(){var d=L.hariKe(DATA.hari_ini,DATA.tenggat_nilai);return '<div class="kartu"><div class="mut">Batas isi nilai (contoh)</div><div class="angka">'+d+' hari lagi</div><div class="mut">'+DATA.tenggat_nilai+' · rapor terbit '+DATA.tenggat_rapor+' · hari ini '+DATA.hari_ini+'</div></div>'}
+function metrik(){var a=DATA.arsip[0];return '<div class="kartu"><div class="mut">Koreksi rapor setelah dikunci</div><div class="angka">'+st.koreksiSetelahKunci+'</div><div class="mut">Semester ini · pembanding arsip '+a.semester+': '+a.koreksi_setelah_cetak+' koreksi (contoh)</div></div>'}
+function tabelKelas(kid,mid){var h='<div class="tw"><table><tr><th>Siswa</th><th>SLM1</th><th>SLM2</th><th>SLM3</th><th>SAS</th><th>NA</th></tr>';
+ DATA.siswa.filter(function(s){return s.kelas===kid}).forEach(function(s){var v=L.nilaiMap(st,s.id,mid),na=L.na(st,s.id,mid);
+ h+='<tr><td>'+s.id+' '+esc(s.nama)+(s.status!=="aktif"?' <span class="lbl err">'+s.status+' '+s.tgl_mutasi+'</span>':'')+'</td>'+L.KOMP.map(function(k){return v[k]===undefined?'<td class="kosong">–</td>':'<td>'+v[k]+'</td>'}).join("")+'<td><b>'+(na===null?"–":na)+'</b></td></tr>'});
+ return h+'</table></div>'}
+var R={};
+R.masuk=function(){peran=null;return '<h1>Masuk (tiruan)</h1><p class="mut">Pilih peran untuk melihat layar. Tidak ada login atau penyimpanan sungguhan.</p><div class="peran">'+PERAN.map(function(p){return '<button class="btn" data-peran="'+p[0]+'"><b>'+p[1]+'</b><br><small>'+p[2]+'</small></button>'}).join("")+'</div>'};
+R.beranda=function(){
+ if(peran==="tu")return '<h1>Beranda Tata Usaha</h1><div class="grid">'+tenggat()+metrik()+'</div><div class="grid">'+kartuProgres("X-1")+kartuProgres("XI-2")+'</div><div class="kartu"><h2>Siswa mutasi</h2>'+DATA.siswa.filter(function(s){return s.status!=="aktif"}).map(function(s){return s.id+' '+esc(s.nama)+' · '+s.kelas+' · keluar '+s.tgl_mutasi+' · tidak dihitung di kelengkapan; nilai yang ada diarsip'}).join("<br>")+'<p><button class="btn" id="ekspor">Ekspor nilai (CSV)</button></p></div>';
+ if(peran==="guru"){var g=DATA.guru.filter(function(x){return x.id===gid})[0];return '<h1>Beranda Guru</h1><label>Masuk sebagai</label><select id="gsel">'+DATA.guru.map(function(x){return '<option value="'+x.id+'"'+(x.id===gid?" selected":"")+'>'+x.nama+' · '+x.ajar.map(function(a){return a[1]+" "+a[0]}).join(", ")+'</option>'}).join("")+'</select><div class="grid" style="margin-top:12px">'+tenggat()+'</div>'+g.ajar.map(function(a){var p=L.progres(st,a[0]).permapel[a[1]];return '<div class="kartu"><h2>'+L.mapel(st,a[1]).nama+' · '+a[0]+' '+lblStatus(st.rapor[a[0]])+'</h2><div class="mut">'+p[0]+'/'+p[1]+' sel terisi</div>'+tabelKelas(a[0],a[1])+'</div>'}).join("")}
+ if(peran==="wk1"||peran==="wk2"){var kid=peran==="wk1"?"X-1":"XI-2";return '<h1>Beranda Wali Kelas '+kid+'</h1><div class="grid">'+tenggat()+'</div>'+kartuProgres(kid)+'<div class="kartu"><button class="btn pri" id="ajukan" data-k="'+kid+'">Ajukan rapor '+kid+' ke kepala sekolah</button> <span class="mut">Tombol menolak bila masih ada sel kosong.</span></div>'}
+ if(peran==="ks")return '<h1>Beranda Kepala Sekolah</h1><div class="grid">'+tenggat()+metrik()+'<div class="kartu"><div class="mut">Menunggu persetujuan</div><div class="angka">'+antre().length+'</div><div class="mut">rapor kelas + koreksi</div></div></div><div class="grid">'+kartuProgres("X-1")+kartuProgres("XI-2")+'</div>';
+ if(peran==="wm"){var anak=DATA.siswa.filter(function(s){return s.wali===wid});var s=anak[0];var r=L.bukaRaporWali(st,wid,s.id);
+  var h='<h1>Portal Wali Murid</h1><label>Masuk sebagai wali</label><select id="wsel">'+["W01","W17"].map(function(w){return '<option'+(w===wid?" selected":"")+'>'+w+'</option>'}).join("")+'</select><div class="kartu" style="margin-top:12px"><h2>'+esc(s.nama)+' · '+s.kelas+'</h2><div class="mut">Rapor semester: '+(r.rapor==="terbit"?'<span class="lbl ok">terbit</span>':'<span class="lbl warn">belum terbit</span>')+'</div><div class="tw"><table><tr><th>Mapel</th><th>SLM1</th><th>SLM2</th><th>SLM3</th><th>SAS</th>'+(r.rapor==="terbit"?'<th>NA rapor</th>':'')+'</tr>';
+  DATA.mapel.forEach(function(m){var v=L.nilaiMap(st,s.id,m.id);h+='<tr><td>'+m.nama+'</td>'+L.KOMP.map(function(k){return '<td>'+(v[k]===undefined?"–":v[k])+'</td>'}).join("")+(r.rapor==="terbit"?'<td><b>'+L.na(st,s.id,m.id)+'</b></td>':'')+'</tr>'});
+  return h+'</table></div><p><button class="btn err" id="intip">Coba buka data siswa lain (uji hak akses)</button></p></div>'}
+ return ""};
+R.isi=function(){var g=DATA.guru.filter(function(x){return x.id===gid})[0];var opt=g.ajar.map(function(a){return '<option value="'+a[0]+'|'+a[1]+'">'+a[1]+' · '+a[0]+'</option>'}).join("")+'<option value="XI-2|MTK">MTK · XI-2 (uji: bukan kelas Anda)</option>';
+ return '<h1>Form nilai</h1><div class="kartu"><div class="mut">Guru: '+g.nama+'</div><div class="form"><div><label>Kelas · mapel</label><select id="fkm">'+opt+'</select></div><div><label>Siswa</label><select id="fs"></select></div><div><label>Komponen</label><select id="fk">'+L.KOMP.map(function(k){return "<option>"+k+"</option>"}).join("")+'</select></div><div><label>Nilai 0–100</label><input id="fn" inputmode="numeric" value="80"></div><div><label>Alasan (wajib untuk ubah/koreksi)</label><input id="fa" placeholder="mis. salah ketik"></div></div><p><button class="btn pri" id="fsimpan">Simpan</button> <button class="btn" id="fubah">Ubah nilai</button> <button class="btn" id="fkor">Minta koreksi (rapor terkunci)</button></p><div class="mut">Input ganda ditolak; nilai di luar 0–100 ditolak; rapor terkunci hanya bisa dikoreksi lewat persetujuan kepala sekolah.</div></div><div id="ftab"></div>'};
+R.daftar=function(){var kid=peran==="wk2"?"XI-2":"X-1";if(peran==="ks"||peran==="tu")kid=R.kls||"X-1";
+ var h='<h1>Daftar nilai akhir '+kid+'</h1>'+((peran==="ks"||peran==="tu")?'<p><button class="btn" data-kls="X-1">X-1</button> <button class="btn" data-kls="XI-2">XI-2</button></p>':'')+'<div class="kartu tw"><table><tr><th>Siswa</th>'+DATA.mapel.map(function(m){return '<th>'+m.id+'</th>'}).join("")+'</tr>';
+ L.aktif(st,kid).forEach(function(s){h+='<tr><td><a href="#" data-sis="'+s.id+'">'+s.id+' '+esc(s.nama)+'</a></td>'+DATA.mapel.map(function(m){var n=L.na(st,s.id,m.id);return n===null?'<td class="kosong">belum</td>':'<td>'+n+'</td>'}).join("")+'</tr>'});
+ h+='<tr><th>Rata-rata kelas</th>'+DATA.mapel.map(function(m){var r=L.rata(st,kid,m.id);return '<th>'+(r[1]===null?"–":r[1].toFixed(1).replace(".",","))+'<br><small>n='+r[0]+'</small></th>'}).join("")+'</tr>';
+ return h+'</table></div><p class="mut">NA = pembulatan setengah ke atas dari '+DATA.bobot.slm+'% rata-rata SLM + '+DATA.bobot.sas+'% SAS (bobot contoh, ditetapkan sekolah).</p>'};
+R.rapor=function(){var s=L.siswa(st,pilihSiswa);var h='<h1>Pratinjau rapor</h1><label>Siswa</label><select id="rs">'+DATA.siswa.filter(function(x){return x.status==="aktif"}).map(function(x){return '<option value="'+x.id+'"'+(x.id===pilihSiswa?" selected":"")+'>'+x.id+' '+esc(x.nama)+' · '+x.kelas+'</option>'}).join("")+'</select><div class="rapor" style="margin-top:12px"><h3>LAPORAN HASIL BELAJAR (contoh tata letak)</h3><div class="mut" style="text-align:center">'+DATA.sekolah+' · '+DATA.semester+' · Kelas '+s.kelas+' · status '+st.rapor[s.kelas]+'</div><p><b>'+esc(s.nama)+'</b></p><div class="tw"><table><tr><th>Mata pelajaran</th><th>Nilai akhir</th><th>Capaian kompetensi (dari templat)</th></tr>';
+ DATA.mapel.forEach(function(m){var n=L.na(st,s.id,m.id),d=L.desk(st,s.id,m.id);h+='<tr><td>'+m.nama+'</td><td>'+(n===null?'<span class="kosong">belum lengkap</span>':n)+'</td><td>'+(d?esc(d):'–')+'</td></tr>'});
+ return h+'</table></div><p class="mut">Wali kelas: '+DATA.kelas.filter(function(k){return k.id===s.kelas})[0].wali_kelas+' · Kepala sekolah: (tanda tangan setelah disetujui)</p></div><p><button class="btn" onclick="window.print()">Cetak / simpan PDF (dari peramban)</button></p>'};
+function antre(){var a=[];["X-1","XI-2"].forEach(function(k){if(st.rapor[k]==="diajukan")a.push({t:"rapor",k:k})});st.koreksi.forEach(function(k){if(k.status==="menunggu")a.push({t:"koreksi",k:k})});return a}
+R.antrean=function(){var a=antre();var h='<h1>Antrean persetujuan</h1>';if(!a.length)h+='<div class="kartu mut">Belum ada yang menunggu. Coba: wali kelas X-1 ajukan rapor setelah nilai lengkap.</div>';
+ a.forEach(function(x){if(x.t==="rapor")h+='<div class="kartu"><h2>Rapor kelas '+x.k+'</h2><button class="btn ok" data-setuju="'+x.k+'">Setujui &amp; kunci</button> <button class="btn err" data-kembali="'+x.k+'">Kembalikan</button></div>';
+ else h+='<div class="kartu"><h2>Koreksi '+x.k.id+': '+x.k.siswa+' '+x.k.mapel+' '+x.k.komp+' → '+x.k.nilai+'</h2><div class="mut">Alasan: '+esc(x.k.alasan)+'</div><button class="btn ok" data-kor="'+x.k.id+'">Setujui koreksi</button></div>'});return h};
+R.jejak=function(){return '<h1>Jejak perubahan</h1><div class="kartu tw"><table><tr><th>#</th><th>Siapa</th><th>Aksi</th><th>Rincian</th></tr>'+(st.log.length?st.log.map(function(l){return '<tr><td>'+l.no+'</td><td>'+esc(l.siapa)+'</td><td>'+(l.aksi==="DITOLAK"?'<span class="lbl err">DITOLAK</span>':esc(l.aksi))+'</td><td>'+esc(l.rinci)+'</td></tr>'}).join(""):'<tr><td colspan="4" class="mut">Belum ada perubahan di sesi ini.</td></tr>')+'</table></div><p class="mut">Jejak tidak bisa dihapus dari aplikasi.</p>'};
+function isiSiswa(){var v=$("#fkm").value.split("|"),lama=$("#fs").value;$("#fs").innerHTML=DATA.siswa.filter(function(s){return s.kelas===v[0]}).map(function(s){return '<option value="'+s.id+'">'+s.id+' '+esc(s.nama)+'</option>'}).join("");if(lama&&$('#fs option[value="'+lama+'"]'))$("#fs").value=lama;$("#ftab").innerHTML='<div class="kartu">'+tabelKelas(v[0],v[1])+'</div>'}
+function tampil(){navi();$("#app").innerHTML=(R[layar]||R.masuk)();if(layar==="isi")isiSiswa();if(MODE==="final"&&layar==="masuk")$("#app").innerHTML+=document.getElementById("catatan").innerHTML}
+document.addEventListener("click",function(e){var t=e.target.closest("button,a");if(!t)return;
+ if(t.dataset.l){layar=t.dataset.l;tampil();return}
+ if(t.dataset.peran){peran=t.dataset.peran;layar="beranda";tampil();return}
+ if(t.dataset.kls){R.kls=t.dataset.kls;tampil();return}
+ if(t.dataset.sis){e.preventDefault();pilihSiswa=t.dataset.sis;layar="rapor";tampil();return}
+ if(t.id==="ajukan"){var r=L.ajukan(st,t.dataset.k);msg(r.pesan);tampil();return}
+ if(t.dataset.setuju){msg(L.setujui(st,t.dataset.setuju).pesan);tampil();return}
+ if(t.dataset.kembali){msg(L.kembalikan(st,t.dataset.kembali,"perlu dicek ulang").pesan);tampil();return}
+ if(t.dataset.kor){msg(L.setujuiKoreksi(st,t.dataset.kor).pesan);tampil();return}
+ if(t.id==="intip"){var other=wid==="W01"?"S03":"S01";msg(L.bukaRaporWali(st,wid,other).pesan);return}
+ if(t.id==="ekspor"){var rows=["siswa,kelas,mapel,komponen,nilai,label"].concat(st.data.nilai.map(function(n){return [n.siswa,L.siswa(st,n.siswa).kelas,n.mapel,n.komp,n.nilai,"contoh"].join(",")}));var b=new Blob(["﻿"+rows.join("\n")],{type:"text/csv"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ekspor-nilai-contoh.csv";a.click();msg("Ekspor "+(rows.length-1)+" baris nilai");return}
+ if(t.id==="fsimpan"||t.id==="fubah"||t.id==="fkor"){var v=$("#fkm").value.split("|"),s=$("#fs").value,k=$("#fk").value,n=$("#fn").value.trim(),al=$("#fa").value.trim();
+  var r=t.id==="fsimpan"?L.simpan(st,gid,s,v[1],k,n):t.id==="fubah"?L.ubah(st,gid,s,v[1],k,n,al):L.mintaKoreksi(st,gid,s,v[1],k,n,al);msg(r.pesan);isiSiswa();return}
+});
+document.addEventListener("change",function(e){if(e.target.id==="gsel"){gid=e.target.value;tampil()}if(e.target.id==="wsel"){wid=e.target.value;tampil()}if(e.target.id==="rs"){pilihSiswa=e.target.value;tampil()}if(e.target.id==="fkm")isiSiswa()});
+tampil();
+</script>
+</body></html>

@@ -1,0 +1,6281 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo SIAP Sekolah &middot; Absensi Digital</title>
+<style>
+:root{--navy:#0A1F4D;--biru:#0B5ED7;--bt:#1590E8;--cyan:#22C7F5;--bg:#F4F8FD;--ink:#13233F;--mut:#5A6B85;--line:#DCE6F2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.brand img{height:44px}.brand b{display:block;color:#0A1F4D;font-size:20px;line-height:1}.brand small{color:#1E73D8;font-size:12px}
+.app{margin-left:auto;text-align:right;font-size:13px;color:var(--mut)}.app b{color:var(--navy);font-size:15px}
+.ribbon{background:repeating-linear-gradient(45deg,#FFF4D6,#FFF4D6 10px,#FFEDBF 10px,#FFEDBF 20px);color:#6B4E00;text-align:center;font-size:12px;padding:5px 8px;font-weight:600}
+nav{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;white-space:nowrap;color:var(--navy)}
+nav button.on{background:var(--biru);color:#fff;border-color:var(--biru)}
+main{max-width:1080px;margin:0 auto;padding:16px}h2{color:var(--navy);margin:6px 0 12px;font-size:20px}h3{color:var(--navy);font-size:16px;margin:18px 0 8px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.k{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.k span{display:block;font-size:12px;color:var(--mut)}.k b{font-size:24px;color:var(--navy)}.k-A b{color:#C0392B}.k-T b{color:#B26A00}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#EEF4FB;color:var(--navy);font-size:13px}
+.note{font-size:12.5px;color:var(--mut)}.list{padding-left:18px}.list li{margin:5px 0}.small{font-size:13px}
+.st{display:inline-block;min-width:22px;text-align:center;border-radius:6px;padding:1px 6px;font-weight:700;font-size:12px;background:#eee}
+.st-H{background:#DDF6E8;color:#11713F}.st-T{background:#FFF0D1;color:#8A5300}.st-S{background:#E0EDFF;color:#0B4FB3}.st-I{background:#ECE6FF;color:#4B2FA6}.st-A{background:#FDE2E0;color:#A1261A}
+.lv{border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600}.lv-Aman{background:#E7F7EE;color:#11713F}.lv-Perhatian{background:#FFF3D6;color:#8A5300}.lv-Berisiko{background:#FDE2E0;color:#A1261A}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.btn{background:var(--biru);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}.btn.ghost{background:#fff;color:var(--biru);border:1px solid var(--biru)}.btn.sm{padding:5px 10px;font-size:13px}
+.msg{font-weight:600;color:var(--navy);min-height:1.2em}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.phone{max-width:340px;margin:14px auto;border:10px solid #0A1F4D;border-radius:30px;background:#fff;overflow:hidden}
+.ph-top{background:linear-gradient(90deg,#0B5ED7,#22C7F5);color:#fff;padding:10px 14px;font-weight:700}.ph-body{padding:12px 14px}.ph-name{font-weight:700;color:var(--navy)}
+.ph-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:12px}.ph-grid div{background:#F1F6FC;border-radius:8px;padding:6px 0}
+.n-alpa{color:#A1261A}.n-menunggu{color:#8A5300}footer{text-align:center;font-size:12px;color:var(--mut);padding:18px}
+
+header{background:linear-gradient(90deg,#fff 0,#fff 55%,#EAF4FF 100%)}
+nav button.on{background:linear-gradient(90deg,#0B5ED7,#1590E8)}
+h2{font-size:22px}.k{box-shadow:0 2px 8px rgba(10,31,77,.06)}.tw,.card{box-shadow:0 2px 10px rgba(10,31,77,.05)}
+.hero{background:linear-gradient(120deg,#0A1F4D,#0B5ED7 60%,#22C7F5);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.hero b{font-size:18px}.hero p{margin:4px 0 0;opacity:.92;font-size:14px}
+header .brand img,header .merek img{height:46px!important;width:auto!important}header .brand b,header .merek b{color:#0A1F4D!important;font-weight:800!important;letter-spacing:.04em}header .brand small,header .merek small{color:#1E73D8!important}
+</style></head><body>
+<div class="ribbon">DEMO &middot; data fiktif &middot; tampilan akhir dapat berbeda</div>
+<header><div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAA+CAMAAACsn+1dAAAAkFBMVEWm3/Yro+su2v1jquHf7etz2vtsrOhJrelv0fUNVLsWctFT0fcdq/Q5neOJ1fGstfBC1/oZbrYMdv8o1v82d8oAPLEAAP9/f////7hqtLSGueM/P78AqqpBdMFhhb+qqqrF8/P+/v4Up/IPl+sYtvcAAAAo1/0HeNgjx/oDZ8wKiOQcxfwMhNwASLgBWcQkufXzYADeAAAAMHRSTlMV2OtiEQUGmGPr4Z4EsUoL1AMDBJ/+AQIDA0AEA31UA0MD/v7+AP3+/v7+/v3+/viTpQtuAAAFIklEQVR42p2X6XqjOgyGzZod0m3ambNibDBLwv3f3fkkG8ckmZy2/tGnSdCLdsmiujna/5fnuvrQe1E9OA9+FHutk2gntM7SbwDK50r/OrTbwRBi1kJ/GpBrLQ7jtm2VUhMhxPsXNChJfNX3bcsAqaZVCkPuOusOIM3x06pmcQvAiVaVFuUjDbx1ULdKorofRwcg+bqWUVLpH/n/miAyK46zBOAQQoircIvryH1AnOUd4QLoLeLHz99qkGZaryN62MqzEQGATpRoXab3AS9aF4fgWesFuQCMfX/4pfXzLSDbU+Rma70N/cga+K9A3LYH+Plp9rrwrk9308VfvTtRUkQqgNrQtiuhqzwAZHC9Ew9VYJ/pyrolCEyHg7TQf7xbgABubQZ1BXBRAzxNgOi9AiR/7jr8+lQSAG9fxxBXSwKlnoZj9It4nlPDy3dnnC0QOV5fFXFj5R1AsngKK4m9hnMzoVPk9gKwOZ3Om6QqRbpq4mFYaCAlnKRJvIhksyugBRcnE2YFNiC8nVcwYdvKGeAIFCa8VK8pK5q42bnPAu2h8xYA0A4NAc7nUXmCUtG60vuMsoK9b5ohtj1lT67wGkB8iuOYAPSNR0TrDyqYOSsAMNAPbQk+EWiRCT+O13cKujUewAg1xO7tPivqenD2TRSVXDDivOkkiTdxnHpA19YTi7uskEsA9RTKC3Jt0lpxAlw0gINHylDKCuMdygD+MDcEQHbNfEINKMT9uEqLowliWssLAMU5AnERv9GAEJNZhNQB6D8qBLjKNMb8FjBKiJtrgFOAAPSAWQACE7pWEt3MAEuIKM/ZGTAANHogADQAJI6AlGF5YzyAkooqjRXoJQVzAYiPRSVSmxyj4cCEADXB6RzViWJwIx83CHsqdI5qXU3uy0CFaYcOjGlEeUW97gqAEkE1Z3BiisDGcRMSrAFUFELQiEdPsgB1Aai2e6VGCMCuiS+RdSrQKJITZTZVkM1KAsxONCP77bUEIArlLUDSECEJcyzQEqhDhCo0prY1edpGMGFzcg60gMYo5JwD4I3svyVAupruJOfB5vR2QSDqNfJllkeR1x7Arh0aNbrGJhtbzugsp7eNNQSuRdcJFLCAegYMJl6N3Njamn1pNeDDFb6jeo/Q0u8BJOQpMAcA6smWxAWAv930r672jJCzBSbUgDIDAhrDag7nbAIRXKcXOfc+5RTwAIgjaTFCqV+YW8AGADiGEFmeYgxMNuoeQM2GZ1hk1DTdAZwZ0G2p6+SY9GJHpW1cFA4Fut0LDQoCPwK0257GArqnLpCixpA8JTV9g07PpqklYLsAoCv1NJj2qLH1sWlsJ9zv7aBwNTWrEB/h1L83gQ9sa+xrjMaSLY7dZgWvRNLng5dfs1+SzZlVmDujXw0yVCI2zJwKOpL1dUkcuR9UZamrv8gCDxiJwIhMUFx5ui9T2gwN9QOoJtxe/HoOTWAC+26fu+VgkdLKzrpMuBXnHyDK1y4E8OPoibTx83K2APC0FYstDV9wd10A8OzhMNLCuATEyIosu9oTfz5Rd22XADyN2lsCoFZKzrldNKn7JVSsYwCQbQiAVdN6sTAvd+X8HeEe+/63AEm7UxbKXy3bpduFAhNCAO9OmXi47iN3sDHX9Y0GlBnFnfvX7Y2FczOau4BqHcHunZ+7M4k//TCYAbaixKevfbxZXgBcXCL90r0xg74rSlrs9yN3iC/fXDFUi2hQLV9SRPqNq2/JY5WMfxLfujvbK9xj8ar6Dwsi6N4iZHAAAAAAAElFTkSuQmCC" alt="Logo Dibgi PT Digital Abadi Gemilang"><div><b>DIBGI</b><small>PT Digital Abadi Gemilang</small></div></div>
+<div class="app"><b>SIAP Sekolah</b><br>Absensi Digital</div></header>
+<nav><button data-l="beranda">Beranda</button><button data-l="siswa">Daftar siswa</button><button data-l="isian">Isian guru/TU</button><button data-l="wali">Wali murid</button><button data-l="notif">Notifikasi</button><button data-l="uji">Uji</button></nav>
+<main><div class="hero"><b>Absensi Digital &middot; SIAP Sekolah</b><p>Rekap kehadiran instan dan wali tahu saat anak tidak hadir. Contoh sekolah: SMA Contoh Harapan Bangsa (fiktif), 2 kelas, 32 siswa.</p></div><div id="main"></div>
+</main>
+<footer>SIAP Sekolah oleh DIBGI &middot; PT Digital Abadi Gemilang &middot; Halaman demo: semua nama dan angka fiktif &middot; Pertanyaan: WhatsApp <a href="https://wa.me/6281197300300">081197300300</a></footer>
+<script id="data" type="application/json">{
+ "kode": "SIAP-02",
+ "sekolah": "SMA Contoh Harapan Bangsa (fiktif)",
+ "cfg": {
+  "jam_masuk": "07:00",
+  "toleransi_menit": 10,
+  "batas_alpa": "09:00",
+  "jam_pulang": "15:00",
+  "ambang_perhatian_alpa": 2,
+  "ambang_berisiko_alpa": 3,
+  "ambang_beruntun": 2,
+  "ambang_terlambat": 4
+ },
+ "hari": [
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20"
+ ],
+ "hari_ini": "2026-11-20",
+ "guru": [
+  {
+   "id": "G01",
+   "nama": "Bu Ratna Kusumawati (contoh)",
+   "kelas": "XI-1"
+  },
+  {
+   "id": "G02",
+   "nama": "Pak Hendra Saputra (contoh)",
+   "kelas": "XI-2"
+  },
+  {
+   "id": "TU1",
+   "nama": "Bu Wulan Pratiwi (TU, contoh)",
+   "kelas": null
+  }
+ ],
+ "siswa": [
+  {
+   "id": "S01",
+   "nis": "C2401",
+   "nama": "Aditya Pratama",
+   "kelas": "XI-1",
+   "wali": "Wali Aditya (contoh)",
+   "wali_id": "W01",
+   "wa_wali": "[contoh WA wali 01]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S02",
+   "nis": "C2402",
+   "nama": "Bunga Lestari",
+   "kelas": "XI-1",
+   "wali": "Wali Bunga (contoh)",
+   "wali_id": "W02",
+   "wa_wali": "[contoh WA wali 02]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S03",
+   "nis": "C2403",
+   "nama": "Cahyo Nugroho",
+   "kelas": "XI-1",
+   "wali": "Wali Cahyo (contoh)",
+   "wali_id": "W03",
+   "wa_wali": "[contoh WA wali 03]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S04",
+   "nis": "C2404",
+   "nama": "Dewi Anggraini",
+   "kelas": "XI-1",
+   "wali": "Wali Dewi (contoh)",
+   "wali_id": "W04",
+   "wa_wali": "[contoh WA wali 04]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S05",
+   "nis": "C2405",
+   "nama": "Eko Wibowo",
+   "kelas": "XI-1",
+   "wali": "Wali Eko (contoh)",
+   "wali_id": "W05",
+   "wa_wali": "[contoh WA wali 05]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S06",
+   "nis": "C2406",
+   "nama": "Fitri Maharani",
+   "kelas": "XI-1",
+   "wali": "Wali Fitri (contoh)",
+   "wali_id": "W06",
+   "wa_wali": "[contoh WA wali 06]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": "2026-11-13"
+  },
+  {
+   "id": "S07",
+   "nis": "C2407",
+   "nama": "Galih Saputra",
+   "kelas": "XI-1",
+   "wali": "Wali Galih (contoh)",
+   "wali_id": "W07",
+   "wa_wali": "[contoh WA wali 07]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S08",
+   "nis": "C2408",
+   "nama": "Hana Permata",
+   "kelas": "XI-1",
+   "wali": "Wali Hana (contoh)",
+   "wali_id": "W08",
+   "wa_wali": "[contoh WA wali 08]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S09",
+   "nis": "C2409",
+   "nama": "Irfan Hidayat",
+   "kelas": "XI-1",
+   "wali": "Wali Irfan (contoh)",
+   "wali_id": "W09",
+   "wa_wali": "[contoh WA wali 09]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S10",
+   "nis": "C2410",
+   "nama": "Jihan Kirana",
+   "kelas": "XI-1",
+   "wali": "Wali Jihan (contoh)",
+   "wali_id": "W10",
+   "wa_wali": "[contoh WA wali 10]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S11",
+   "nis": "C2411",
+   "nama": "Kevin Santoso",
+   "kelas": "XI-1",
+   "wali": "Wali Kevin (contoh)",
+   "wali_id": "W11",
+   "wa_wali": "[contoh WA wali 11]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S12",
+   "nis": "C2412",
+   "nama": "Laras Rahayu",
+   "kelas": "XI-1",
+   "wali": "Wali Laras (contoh)",
+   "wali_id": "W12",
+   "wa_wali": "[contoh WA wali 12]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S13",
+   "nis": "C2413",
+   "nama": "Made Pratama",
+   "kelas": "XI-1",
+   "wali": "Wali Made (contoh)",
+   "wali_id": "W13",
+   "wa_wali": "[contoh WA wali 13]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S14",
+   "nis": "C2414",
+   "nama": "Nadia Lestari",
+   "kelas": "XI-1",
+   "wali": "Wali Nadia (contoh)",
+   "wali_id": "W14",
+   "wa_wali": "[contoh WA wali 14]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S15",
+   "nis": "C2415",
+   "nama": "Oki Nugroho",
+   "kelas": "XI-1",
+   "wali": "Wali Oki (contoh)",
+   "wali_id": "W15",
+   "wa_wali": "[contoh WA wali 15]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S16",
+   "nis": "C2416",
+   "nama": "Putri Anggraini",
+   "kelas": "XI-1",
+   "wali": "Wali Putri (contoh)",
+   "wali_id": "W16",
+   "wa_wali": "[contoh WA wali 16]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S17",
+   "nis": "C2417",
+   "nama": "Rafi Wibowo",
+   "kelas": "XI-2",
+   "wali": "Wali Rafi (contoh)",
+   "wali_id": "W17",
+   "wa_wali": "[contoh WA wali 17]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S18",
+   "nis": "C2418",
+   "nama": "Salsa Maharani",
+   "kelas": "XI-2",
+   "wali": "Wali Salsa (contoh)",
+   "wali_id": "W18",
+   "wa_wali": "[contoh WA wali 18]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S19",
+   "nis": "C2419",
+   "nama": "Taufik Saputra",
+   "kelas": "XI-2",
+   "wali": "Wali Taufik (contoh)",
+   "wali_id": "W19",
+   "wa_wali": "[contoh WA wali 19]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S20",
+   "nis": "C2420",
+   "nama": "Umi Permata",
+   "kelas": "XI-2",
+   "wali": "Wali Umi (contoh)",
+   "wali_id": "W20",
+   "wa_wali": "[contoh WA wali 20]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S21",
+   "nis": "C2421",
+   "nama": "Vino Hidayat",
+   "kelas": "XI-2",
+   "wali": "Wali Vino (contoh)",
+   "wali_id": "W21",
+   "wa_wali": "[contoh WA wali 21]",
+   "tgl_masuk": "2026-11-09",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S22",
+   "nis": "C2422",
+   "nama": "Winda Kirana",
+   "kelas": "XI-2",
+   "wali": "Wali Winda (contoh)",
+   "wali_id": "W22",
+   "wa_wali": "[contoh WA wali 22]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S23",
+   "nis": "C2423",
+   "nama": "Yoga Santoso",
+   "kelas": "XI-2",
+   "wali": "Wali Yoga (contoh)",
+   "wali_id": "W23",
+   "wa_wali": "[contoh WA wali 23]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S24",
+   "nis": "C2424",
+   "nama": "Zahra Rahayu",
+   "kelas": "XI-2",
+   "wali": "Wali Zahra (contoh)",
+   "wali_id": "W24",
+   "wa_wali": "[contoh WA wali 24]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S25",
+   "nis": "C2425",
+   "nama": "Arif Pratama",
+   "kelas": "XI-2",
+   "wali": "Wali Arif (contoh)",
+   "wali_id": "W25",
+   "wa_wali": "[contoh WA wali 25]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S26",
+   "nis": "C2426",
+   "nama": "Bella Lestari",
+   "kelas": "XI-2",
+   "wali": "Wali Bella (contoh)",
+   "wali_id": "W26",
+   "wa_wali": "[contoh WA wali 26]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S27",
+   "nis": "C2427",
+   "nama": "Candra Nugroho",
+   "kelas": "XI-2",
+   "wali": "Wali Candra (contoh)",
+   "wali_id": "W27",
+   "wa_wali": "[contoh WA wali 27]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S28",
+   "nis": "C2428",
+   "nama": "Dinda Anggraini",
+   "kelas": "XI-2",
+   "wali": "Wali Dinda (contoh)",
+   "wali_id": "W28",
+   "wa_wali": "[contoh WA wali 28]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S29",
+   "nis": "C2429",
+   "nama": "Fajar Wibowo",
+   "kelas": "XI-2",
+   "wali": "Wali Fajar (contoh)",
+   "wali_id": "W29",
+   "wa_wali": "[contoh WA wali 29]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S30",
+   "nis": "C2430",
+   "nama": "Gita Maharani",
+   "kelas": "XI-2",
+   "wali": "Wali Gita (contoh)",
+   "wali_id": "W30",
+   "wa_wali": "[contoh WA wali 30]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S31",
+   "nis": "C2431",
+   "nama": "Hafiz Saputra",
+   "kelas": "XI-2",
+   "wali": "Wali Hafiz (contoh)",
+   "wali_id": "W31",
+   "wa_wali": "[contoh WA wali 31]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  },
+  {
+   "id": "S32",
+   "nis": "C2432",
+   "nama": "Intan Permata",
+   "kelas": "XI-2",
+   "wali": "Wali Intan (contoh)",
+   "wali_id": "W32",
+   "wa_wali": "[contoh WA wali 32]",
+   "tgl_masuk": "2026-11-02",
+   "tgl_keluar": null
+  }
+ ],
+ "scan": [
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:28"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:08"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:09"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:55"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:22"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:19"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:23"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:11"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:39"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:27"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:09"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:29"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:24"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:35"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:51"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:09"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:47"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:00"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-02",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-02",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:41"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:22"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:59"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:34"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:01"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:35"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:27"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:06"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:01"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:50"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:01"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:56"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:47"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:17"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:03"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:05"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:56"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:28"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:47"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:08"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:28"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:44"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:04"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "06:41"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-03",
+   "jenis": "masuk",
+   "jam": "07:12"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-03",
+   "jenis": "pulang",
+   "jam": "15:26"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:53"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:43"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "07:32"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:25"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "07:20"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:57"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:59"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:25"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:22"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "07:02"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:42"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "07:31"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:27"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:25"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:52"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:07"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:25"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:28"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:35"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:22"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-04",
+   "jenis": "masuk",
+   "jam": "07:12"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-04",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:34"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:17"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:04"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:04"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:03"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:34"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:00"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:25"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:44"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:47"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:27"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:04"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:56"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:56"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:01"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:32"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:13"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:12"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:36"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "07:03"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:27"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:35"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:39"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-05",
+   "jenis": "masuk",
+   "jam": "06:57"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-05",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:08"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:09"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:28"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:39"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:13"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:07"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:26"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:04"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:17"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:28"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:02"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:02"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:55"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:53"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:50"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:28"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:00"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:06"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:29"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "07:04"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-06",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-06",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:39"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:36"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:13"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:27"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:11"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:33"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:21"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:56"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:03"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:51"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:09"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:26"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:08"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:58"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:32"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:09"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:04"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:44"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "07:38"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:58"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-09",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-09",
+   "jenis": "pulang",
+   "jam": "15:25"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:59"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:17"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:55"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:27"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:18"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:06"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:32"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:58"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:26"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:39"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:41"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:36"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:08"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:01"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:40"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:19"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:40"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:29"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:25"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "07:03"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:25"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:59"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:22"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-10",
+   "jenis": "masuk",
+   "jam": "06:47"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-10",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:27"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:59"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:27"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:16"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:01"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:03"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:27"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:25"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:52"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:35"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:52"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:43"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:50"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:25"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:22"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:32"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:00"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:34"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:55"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:07"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:00"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:26"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:07"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:37"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-11",
+   "jenis": "masuk",
+   "jam": "06:59"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-11",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "07:37"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S06",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "07:16"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:25"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:01"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:58"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:28"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:58"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:35"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:39"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "07:02"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:42"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:42"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:42"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:55"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:44"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:25"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "07:11"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:22"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:53"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "07:05"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:35"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:06"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-12",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-12",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:44"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:43"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:32"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:27"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "07:02"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "07:31"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:27"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "07:00"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:26"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "07:06"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:25"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:51"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:07"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "07:15"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:56"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-13",
+   "jenis": "masuk",
+   "jam": "06:53"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-13",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:39"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:36"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:27"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:44"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:36"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:11"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:19"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:56"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:52"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:01"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:25"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:58"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:26"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:36"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:07"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:06"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:05"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:41"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:08"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:35"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:26"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:00"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "07:26"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-16",
+   "jenis": "masuk",
+   "jam": "06:27"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-16",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:19"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:35"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:22"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "07:30"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "07:24"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:43"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:25"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:51"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "07:02"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "07:03"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:35"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "07:33"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:41"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:25"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:41"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:43"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:39"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:41"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "07:02"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-17",
+   "jenis": "masuk",
+   "jam": "06:34"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-17",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:17"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:22"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:41"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:58"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:36"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:04"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:34"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:17"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:08"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:27"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:34"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:01"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:17"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:17"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:08"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:30"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:38"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:26"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:01"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:29"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:43"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:27"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:16"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:11"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:10"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:04"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:11"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "07:25"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:07"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-18",
+   "jenis": "masuk",
+   "jam": "06:50"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-18",
+   "jenis": "pulang",
+   "jam": "15:33"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "07:09"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:01"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S03",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:46"
+  },
+  {
+   "siswa": "S04",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:07"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "07:16"
+  },
+  {
+   "siswa": "S07",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:32"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "07:38"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:01"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:39"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "07:07"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:54"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:57"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:34"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:36"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:08"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:15"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:17"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:58"
+  },
+  {
+   "siswa": "S18",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:18"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:44"
+  },
+  {
+   "siswa": "S19",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:32"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:27"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "07:02"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:02"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:40"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:07"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:03"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "07:08"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:56"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:23"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:53"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:21"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:32"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "06:32"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-19",
+   "jenis": "masuk",
+   "jam": "07:06"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-19",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:52"
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:58",
+   "ganda": true
+  },
+  {
+   "siswa": "S01",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "07:14"
+  },
+  {
+   "siswa": "S02",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "07:05"
+  },
+  {
+   "siswa": "S05",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:31"
+  },
+  {
+   "siswa": "S08",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "07:36"
+  },
+  {
+   "siswa": "S09",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:36"
+  },
+  {
+   "siswa": "S10",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:45"
+  },
+  {
+   "siswa": "S11",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:10"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:51"
+  },
+  {
+   "siswa": "S12",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "07:03"
+  },
+  {
+   "siswa": "S13",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:05"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "07:09"
+  },
+  {
+   "siswa": "S14",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:29"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:43"
+  },
+  {
+   "siswa": "S15",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:28"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S16",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:33"
+  },
+  {
+   "siswa": "S17",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:24"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:32"
+  },
+  {
+   "siswa": "S20",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:37"
+  },
+  {
+   "siswa": "S21",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:49"
+  },
+  {
+   "siswa": "S22",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:28"
+  },
+  {
+   "siswa": "S23",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:09"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:34"
+  },
+  {
+   "siswa": "S24",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:20"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "07:16"
+  },
+  {
+   "siswa": "S25",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:26"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:30"
+  },
+  {
+   "siswa": "S26",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:14"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:48"
+  },
+  {
+   "siswa": "S27",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:12"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "07:09"
+  },
+  {
+   "siswa": "S28",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:31"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:52"
+  },
+  {
+   "siswa": "S29",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:13"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "07:27"
+  },
+  {
+   "siswa": "S30",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:57"
+  },
+  {
+   "siswa": "S31",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:00"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-20",
+   "jenis": "masuk",
+   "jam": "06:47"
+  },
+  {
+   "siswa": "S32",
+   "tanggal": "2026-11-20",
+   "jenis": "pulang",
+   "jam": "15:30"
+  }
+ ],
+ "izin": [
+  {
+   "id": "IZ001",
+   "siswa": "S01",
+   "tanggal": "2026-11-04",
+   "jenis": "S",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ002",
+   "siswa": "S02",
+   "tanggal": "2026-11-13",
+   "jenis": "I",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ003",
+   "siswa": "S02",
+   "tanggal": "2026-11-16",
+   "jenis": "S",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ004",
+   "siswa": "S02",
+   "tanggal": "2026-11-18",
+   "jenis": "I",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ005",
+   "siswa": "S07",
+   "tanggal": "2026-11-06",
+   "jenis": "S",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ006",
+   "siswa": "S07",
+   "tanggal": "2026-11-13",
+   "jenis": "S",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ007",
+   "siswa": "S09",
+   "tanggal": "2026-11-19",
+   "jenis": "S",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ008",
+   "siswa": "S13",
+   "tanggal": "2026-11-04",
+   "jenis": "I",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ009",
+   "siswa": "S15",
+   "tanggal": "2026-11-02",
+   "jenis": "S",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ010",
+   "siswa": "S16",
+   "tanggal": "2026-11-16",
+   "jenis": "S",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ011",
+   "siswa": "S17",
+   "tanggal": "2026-11-03",
+   "jenis": "I",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ012",
+   "siswa": "S19",
+   "tanggal": "2026-11-02",
+   "jenis": "S",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ013",
+   "siswa": "S22",
+   "tanggal": "2026-11-03",
+   "jenis": "I",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ014",
+   "siswa": "S26",
+   "tanggal": "2026-11-04",
+   "jenis": "I",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ015",
+   "siswa": "S26",
+   "tanggal": "2026-11-16",
+   "jenis": "I",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ016",
+   "siswa": "S26",
+   "tanggal": "2026-11-19",
+   "jenis": "I",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ017",
+   "siswa": "S31",
+   "tanggal": "2026-11-13",
+   "jenis": "S",
+   "status": "disetujui",
+   "surat": true
+  },
+  {
+   "id": "IZ018",
+   "siswa": "S04",
+   "tanggal": "2026-11-20",
+   "surat": true,
+   "jenis": "S",
+   "status": "disetujui"
+  },
+  {
+   "id": "IZ019",
+   "siswa": "S07",
+   "tanggal": "2026-11-20",
+   "surat": true,
+   "jenis": "I",
+   "status": "menunggu"
+  }
+ ]
+}</script>
+<script>window.MODE="final";window.EXP={
+ "siswa": {
+  "S01": {
+   "H": 13,
+   "T": 1,
+   "S": 1,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 93.3,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S02": {
+   "H": 11,
+   "T": 1,
+   "S": 1,
+   "I": 2,
+   "A": 0,
+   "efektif": 15,
+   "persen": 80.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S03": {
+   "H": 11,
+   "T": 2,
+   "S": 0,
+   "I": 0,
+   "A": 2,
+   "efektif": 15,
+   "persen": 86.7,
+   "alpa_beruntun": 1,
+   "level": "Perhatian"
+  },
+  "S04": {
+   "H": 13,
+   "T": 0,
+   "S": 1,
+   "I": 0,
+   "A": 1,
+   "efektif": 15,
+   "persen": 86.7,
+   "alpa_beruntun": 1,
+   "level": "Aman"
+  },
+  "S05": {
+   "H": 7,
+   "T": 3,
+   "S": 0,
+   "I": 0,
+   "A": 5,
+   "efektif": 15,
+   "persen": 66.7,
+   "alpa_beruntun": 3,
+   "level": "Berisiko"
+  },
+  "S06": {
+   "H": 6,
+   "T": 3,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 9,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S07": {
+   "H": 6,
+   "T": 3,
+   "S": 2,
+   "I": 0,
+   "A": 4,
+   "efektif": 15,
+   "persen": 60.0,
+   "alpa_beruntun": 2,
+   "level": "Berisiko"
+  },
+  "S08": {
+   "H": 6,
+   "T": 8,
+   "S": 0,
+   "I": 0,
+   "A": 1,
+   "efektif": 15,
+   "persen": 93.3,
+   "alpa_beruntun": 1,
+   "level": "Perhatian"
+  },
+  "S09": {
+   "H": 9,
+   "T": 4,
+   "S": 1,
+   "I": 0,
+   "A": 1,
+   "efektif": 15,
+   "persen": 86.7,
+   "alpa_beruntun": 1,
+   "level": "Perhatian"
+  },
+  "S10": {
+   "H": 15,
+   "T": 0,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S11": {
+   "H": 10,
+   "T": 2,
+   "S": 0,
+   "I": 0,
+   "A": 3,
+   "efektif": 15,
+   "persen": 80.0,
+   "alpa_beruntun": 2,
+   "level": "Berisiko"
+  },
+  "S12": {
+   "H": 14,
+   "T": 1,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S13": {
+   "H": 14,
+   "T": 0,
+   "S": 0,
+   "I": 1,
+   "A": 0,
+   "efektif": 15,
+   "persen": 93.3,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S14": {
+   "H": 12,
+   "T": 2,
+   "S": 0,
+   "I": 0,
+   "A": 1,
+   "efektif": 15,
+   "persen": 93.3,
+   "alpa_beruntun": 1,
+   "level": "Aman"
+  },
+  "S15": {
+   "H": 14,
+   "T": 0,
+   "S": 1,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 93.3,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S16": {
+   "H": 14,
+   "T": 0,
+   "S": 1,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 93.3,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S17": {
+   "H": 13,
+   "T": 1,
+   "S": 0,
+   "I": 1,
+   "A": 0,
+   "efektif": 15,
+   "persen": 93.3,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S18": {
+   "H": 9,
+   "T": 2,
+   "S": 0,
+   "I": 0,
+   "A": 4,
+   "efektif": 15,
+   "persen": 73.3,
+   "alpa_beruntun": 2,
+   "level": "Berisiko"
+  },
+  "S19": {
+   "H": 7,
+   "T": 3,
+   "S": 1,
+   "I": 0,
+   "A": 4,
+   "efektif": 15,
+   "persen": 66.7,
+   "alpa_beruntun": 1,
+   "level": "Berisiko"
+  },
+  "S20": {
+   "H": 14,
+   "T": 1,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S21": {
+   "H": 10,
+   "T": 0,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 10,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S22": {
+   "H": 13,
+   "T": 1,
+   "S": 0,
+   "I": 1,
+   "A": 0,
+   "efektif": 15,
+   "persen": 93.3,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S23": {
+   "H": 13,
+   "T": 2,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S24": {
+   "H": 10,
+   "T": 2,
+   "S": 0,
+   "I": 0,
+   "A": 3,
+   "efektif": 15,
+   "persen": 80.0,
+   "alpa_beruntun": 1,
+   "level": "Berisiko"
+  },
+  "S25": {
+   "H": 14,
+   "T": 1,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S26": {
+   "H": 10,
+   "T": 2,
+   "S": 0,
+   "I": 3,
+   "A": 0,
+   "efektif": 15,
+   "persen": 80.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S27": {
+   "H": 12,
+   "T": 2,
+   "S": 0,
+   "I": 0,
+   "A": 1,
+   "efektif": 15,
+   "persen": 93.3,
+   "alpa_beruntun": 1,
+   "level": "Aman"
+  },
+  "S28": {
+   "H": 14,
+   "T": 1,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S29": {
+   "H": 14,
+   "T": 1,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  },
+  "S30": {
+   "H": 10,
+   "T": 5,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Perhatian"
+  },
+  "S31": {
+   "H": 12,
+   "T": 1,
+   "S": 1,
+   "I": 0,
+   "A": 1,
+   "efektif": 15,
+   "persen": 86.7,
+   "alpa_beruntun": 1,
+   "level": "Aman"
+  },
+  "S32": {
+   "H": 13,
+   "T": 2,
+   "S": 0,
+   "I": 0,
+   "A": 0,
+   "efektif": 15,
+   "persen": 100.0,
+   "alpa_beruntun": 0,
+   "level": "Aman"
+  }
+ },
+ "kelas": {
+  "XI-1": {
+   "H": 175,
+   "T": 30,
+   "S": 8,
+   "I": 3,
+   "A": 18,
+   "efektif": 234,
+   "persen": 87.6,
+   "berisiko": 3,
+   "perhatian": 3
+  },
+  "XI-2": {
+   "H": 188,
+   "T": 27,
+   "S": 2,
+   "I": 5,
+   "A": 13,
+   "efektif": 235,
+   "persen": 91.5,
+   "berisiko": 3,
+   "perhatian": 1
+  }
+ },
+ "hari_ini": {
+  "H": 22,
+  "T": 4,
+  "S": 1,
+  "I": 0,
+  "A": 4
+ },
+ "uji": {
+  "N1": "H",
+  "N2": "T",
+  "N3": "S",
+  "E1_efektif": 9,
+  "E1_status_13nov": null,
+  "E1b_efektif_S21": 10,
+  "E2_scan_masuk_S01": 1,
+  "E6": "A"
+ }
+};</script>
+<script>// SIAP Sekolah · rumus
+var L = (function(){
+  var D = null;
+  function init(d){ D = d; }
+  function menit(j){ var p = j.split(':'); return parseInt(p[0],10)*60 + parseInt(p[1],10); }
+  function siswa(id){ for (var i=0;i<D.siswa.length;i++) if (D.siswa[i].id===id) return D.siswa[i]; return null; }
+  function aktif(s,h){ return h >= s.tgl_masuk && (s.tgl_keluar===null || h < s.tgl_keluar); }
+  function scanSah(sid,h,jenis){
+    return D.scan.filter(function(x){ return x.siswa===sid && x.tanggal===h && x.jenis===jenis && !x.ganda; })
+      .sort(function(a,b){ return a.jam < b.jam ? -1 : a.jam > b.jam ? 1 : 0; });
+  }
+  // R1?R3
+  function statusHarian(sid,h){
+    var s = siswa(sid); if (!s || !aktif(s,h)) return null;
+    var m = scanSah(sid,h,'masuk');
+    if (m.length) return menit(m[0].jam) <= menit(D.cfg.jam_masuk) + D.cfg.toleransi_menit ? 'H' : 'T';
+    var iz = D.izin.filter(function(x){ return x.siswa===sid && x.tanggal===h && x.status==='disetujui'; });
+    if (iz.length) return iz[0].jenis;
+    return 'A';
+  }
+  // R4?R5
+  function rekapSiswa(sid){
+    var c = {H:0,T:0,S:0,I:0,A:0}, run=0, mx=0;
+    D.hari.forEach(function(h){
+      var st = statusHarian(sid,h); if (st===null) return;
+      c[st]++; run = st==='A' ? run+1 : 0; if (run>mx) mx=run;
+    });
+    var ef = c.H+c.T+c.S+c.I+c.A;
+    var persen = ef ? Math.round((c.H+c.T)*1000/ef)/10 : 0;
+    var g = D.cfg, lvl = 'Aman';
+    if (c.A >= g.ambang_berisiko_alpa || mx >= g.ambang_beruntun) lvl = 'Berisiko';
+    else if (c.A >= g.ambang_perhatian_alpa || c.T >= g.ambang_terlambat) lvl = 'Perhatian';
+    return {H:c.H,T:c.T,S:c.S,I:c.I,A:c.A,efektif:ef,persen:persen,alpa_beruntun:mx,level:lvl};
+  }
+  function rekapKelas(k){
+    var t = {H:0,T:0,S:0,I:0,A:0,efektif:0,berisiko:0,perhatian:0};
+    D.siswa.filter(function(s){ return s.kelas===k; }).forEach(function(s){
+      var r = rekapSiswa(s.id);
+      ['H','T','S','I','A','efektif'].forEach(function(key){ t[key]+=r[key]; });
+      if (r.level==='Berisiko') t.berisiko++; if (r.level==='Perhatian') t.perhatian++;
+    });
+    t.persen = Math.round((t.H+t.T)*1000/t.efektif)/10;
+    return t;
+  }
+  function harian(h){
+    var t = {H:0,T:0,S:0,I:0,A:0};
+    D.siswa.forEach(function(s){ var st = statusHarian(s.id,h); if (st) t[st]++; });
+    return t;
+  }
+  // R6 notifikasi wali (dibuat oleh aturan, bukan AI)
+  function notifikasi(h){
+    var out = [];
+    D.siswa.forEach(function(s){
+      if (!aktif(s,h)) return;
+      var m = scanSah(s.id,h,'masuk'), p = scanSah(s.id,h,'pulang');
+      if (m.length) out.push({jam:m[0].jam, siswa:s, jenis:'tiba', teks: s.nama+' tercatat tiba di sekolah pukul '+m[0].jam+(statusHarian(s.id,h)==='T'?' (terlambat)':'')+'.'});
+      if (p.length) out.push({jam:p[0].jam, siswa:s, jenis:'pulang', teks: s.nama+' tercatat pulang pukul '+p[0].jam+'.'});
+      if (!m.length){
+        var izAll = D.izin.filter(function(x){ return x.siswa===s.id && x.tanggal===h; });
+        var ok = izAll.filter(function(x){ return x.status==='disetujui'; });
+        var tunggu = izAll.filter(function(x){ return x.status==='menunggu'; });
+        if (ok.length) out.push({jam:'07:30', siswa:s, jenis:'izin', teks:'Keterangan '+(ok[0].jenis==='S'?'sakit':'izin')+' untuk '+s.nama+' sudah disetujui wali kelas.'});
+        else if (tunggu.length) out.push({jam:D.cfg.batas_alpa, siswa:s, jenis:'menunggu', teks:'Pengajuan izin '+s.nama+' diterima dan menunggu persetujuan wali kelas. Sampai disetujui, status tercatat A.'});
+        else out.push({jam:D.cfg.batas_alpa, siswa:s, jenis:'alpa', teks: s.nama+' belum tercatat hadir sampai pukul '+D.cfg.batas_alpa+' dan belum ada keterangan. Mohon konfirmasi ke wali kelas.'});
+      }
+    });
+    return out.sort(function(a,b){ return a.jam<b.jam?1:a.jam>b.jam?-1:0; });
+  }
+  // R7 hak akses + pengunci
+  function bolehLihat(peran, user, sid){
+    var s = siswa(sid);
+    if (peran==='tu') return true;
+    if (peran==='guru') return s.kelas===user.kelas;
+    if (peran==='wali') return s.wali_id===user.wali_id;
+    return false;
+  }
+  function bolehUbah(peran, user, sid, terkunci, alasan){
+    var s = siswa(sid);
+    if (terkunci) return peran==='tu' && !!(alasan && alasan.trim().length>=10);
+    if (peran==='tu') return true;
+    if (peran==='guru') return s.kelas===user.kelas;
+    return false;
+  }
+  // R6b scan ganda
+  function tambahScan(sid,h,jenis,jam){
+    if (scanSah(sid,h,jenis).length) return {ok:false, pesan:'Ditolak: scan '+jenis+' ganda di hari yang sama.'};
+    if (jenis==='pulang' && !scanSah(sid,h,'masuk').length) return {ok:false, pesan:'Ditolak: belum ada scan masuk.'};
+    D.scan.push({siswa:sid,tanggal:h,jenis:jenis,jam:jam});
+    return {ok:true, pesan:'Tersimpan.'};
+  }
+  return {init:init, statusHarian:statusHarian, rekapSiswa:rekapSiswa, rekapKelas:rekapKelas, harian:harian,
+          notifikasi:notifikasi, bolehLihat:bolehLihat, bolehUbah:bolehUbah, tambahScan:tambahScan, siswa:siswa, aktif:aktif};
+})();
+</script><script>// SIAP Sekolah · layar prototipe
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  L.init(D);
+  var H = D.hari_ini, MODE = window.MODE || 'awal';
+  var state = {layar:'beranda', kelas:'semua', peran:'guru', user:D.guru[0], wali:'W01', terkunci:true, log:[]};
+  function $(s){ return document.querySelector(s); }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function pct(x){ return String(x).replace('.', ','); }
+  function tgl(h){ var b=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']; var p=h.split('-'); return parseInt(p[2],10)+' '+b[parseInt(p[1],10)-1]+' '+p[0]; }
+  var LBL = {H:'Hadir',T:'Terlambat',S:'Sakit',I:'Izin',A:'Alpa'};
+  function badge(st){ return st ? '<span class="st st-'+st+'">'+st+'</span>' : '<span class="st">&ndash;</span>'; }
+  function lvl(l){ return '<span class="lv lv-'+l+'">'+l+'</span>'; }
+
+  function beranda(){
+    var t = L.harian(H), tot = t.H+t.T+t.S+t.I+t.A;
+    var kls = ['XI-1','XI-2'].map(function(k){
+      var r = L.rekapKelas(k);
+      return '<tr><td><b>'+k+'</b></td><td>'+r.H+'</td><td>'+r.T+'</td><td>'+r.S+'</td><td>'+r.I+'</td><td>'+r.A+'</td><td>'+r.efektif+'</td><td><b>'+pct(r.persen)+'%</b></td><td>'+r.berisiko+' / '+r.perhatian+'</td></tr>';
+    }).join('');
+    var ber = D.siswa.filter(function(s){ return L.rekapSiswa(s.id).level==='Berisiko'; }).map(function(s){
+      var r = L.rekapSiswa(s.id);
+      return '<li><b>'+esc(s.nama)+'</b> &middot; '+s.kelas+' &middot; A '+r.A+' &middot; beruntun '+r.alpa_beruntun+' '+lvl(r.level)+'</li>';
+    }).join('');
+    return '<h2>Ringkasan hari ini &middot; '+tgl(H)+'</h2>'+
+      '<div class="kpi">'+['H','T','S','I','A'].map(function(k){ return '<div class="k k-'+k+'"><span>'+LBL[k]+'</span><b id="kpi-'+k+'">'+t[k]+'</b></div>'; }).join('')+
+      '<div class="k"><span>Siswa aktif</span><b id="kpi-tot">'+tot+'</b></div></div>'+
+      '<h3>Rekap periode '+tgl(D.hari[0])+' &ndash; '+tgl(D.hari[D.hari.length-1])+' ('+D.hari.length+' hari efektif)</h3>'+
+      '<div class="tw"><table id="rekap-kelas"><thead><tr><th>Kelas</th><th>H</th><th>T</th><th>S</th><th>I</th><th>A</th><th>Hari-siswa</th><th>% hadir</th><th>Berisiko / Perhatian</th></tr></thead><tbody>'+kls+'</tbody></table></div>'+
+      '<p class="note">% hadir = (H + T) &divide; hari-siswa efektif, dibulatkan 1 desimal. Dihitung rumus, bukan AI.</p>'+
+      '<h3>Perlu ditindaklanjuti wali kelas / BK</h3><ul class="list">'+ber+'</ul>'+
+      '<p class="note">Peringatan hanya penanda. Keputusan tindak lanjut (panggilan wali, kunjungan rumah, BK) tetap di tangan sekolah.</p>';
+  }
+  function daftar(){
+    var rows = D.siswa.filter(function(s){ return state.kelas==='semua' || s.kelas===state.kelas; }).map(function(s){
+      var r = L.rekapSiswa(s.id), st = L.statusHarian(s.id,H);
+      return '<tr data-id="'+s.id+'"><td>'+s.nis+'</td><td>'+esc(s.nama)+(s.tgl_keluar?' <small>(mutasi keluar '+tgl(s.tgl_keluar)+')</small>':'')+(s.tgl_masuk!==D.hari[0]?' <small>(masuk '+tgl(s.tgl_masuk)+')</small>':'')+'</td><td>'+s.kelas+'</td><td>'+badge(st)+'</td><td>'+r.H+'</td><td>'+r.T+'</td><td>'+r.S+'</td><td>'+r.I+'</td><td>'+r.A+'</td><td>'+pct(r.persen)+'%</td><td>'+lvl(r.level)+'</td></tr>';
+    }).join('');
+    return '<h2>Daftar siswa &amp; rekap</h2><div class="bar"><label>Kelas <select id="f-kelas"><option value="semua">Semua</option><option>XI-1</option><option>XI-2</option></select></label>'+
+      '<button id="ekspor" class="btn ghost">Ekspor CSV (contoh)</button></div>'+
+      '<div class="tw"><table id="tbl-siswa"><thead><tr><th>NIS (contoh)</th><th>Nama (fiktif)</th><th>Kelas</th><th>Hari ini</th><th>H</th><th>T</th><th>S</th><th>I</th><th>A</th><th>% hadir</th><th>Peringatan</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<p class="note">Tanpa NIK, NISN, atau KK. Data siswa, wali, dan guru di layar ini fiktif.</p>';
+  }
+  function isian(){
+    var g = D.guru.map(function(x,i){ return '<option value="'+i+'">'+esc(x.nama)+(x.kelas?' &middot; wali kelas '+x.kelas:'')+'</option>'; }).join('');
+    var izin = D.izin.filter(function(x){ return x.tanggal===H; }).map(function(x){
+      var s = L.siswa(x.siswa);
+      return '<li>'+esc(s.nama)+' ('+s.kelas+') &middot; '+(x.jenis==='S'?'Sakit':'Izin')+' &middot; surat: '+(x.surat?'terunggah (contoh)':'&ndash;')+' &middot; <b>'+x.status+'</b>'+
+        (x.status==='menunggu'?' <button class="btn sm" data-setuju="'+x.id+'">Setujui</button>':'')+'</li>';
+    }).join('');
+    return '<h2>Isian guru / TU</h2><div class="grid2"><div class="card"><h3>Masuk sebagai</h3><select id="f-user">'+g+'</select>'+
+      '<h3>Pindai kartu QR (simulasi)</h3><p class="note">Di aplikasi, kamera ponsel membaca QR berisi kode siswa. Di prototipe, ketik NIS contoh.</p>'+
+      '<div class="row"><input id="f-nis" placeholder="NIS contoh, mis. C2401"><input id="f-jam" type="time" value="07:05"><select id="f-jenis"><option value="masuk">masuk</option><option value="pulang">pulang</option></select><button id="f-scan" class="btn">Simpan scan</button></div>'+
+      '<p id="f-hasil" class="msg"></p></div>'+
+      '<div class="card"><h3>Izin &amp; sakit hari ini</h3><ul class="list" id="izin-list">'+izin+'</ul>'+
+      '<h3>Koreksi data bulan terkunci</h3><p class="note">Rekap November <b>'+(state.terkunci?'terkunci':'terbuka')+'</b>. Koreksi hanya oleh TU dengan alasan (min. 10 huruf); tercatat di log.</p>'+
+      '<div class="row"><input id="k-alasan" placeholder="Alasan koreksi"><button id="k-coba" class="btn">Coba koreksi S02 &rarr; H</button></div><p id="k-hasil" class="msg"></p>'+
+      '<ul class="list small">'+state.log.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul></div></div>';
+  }
+  function wali(){
+    var opts = D.siswa.map(function(s){ return '<option value="'+s.wali_id+'"'+(s.wali_id===state.wali?' selected':'')+'>'+esc(s.wali)+'</option>'; }).join('');
+    var anak = D.siswa.filter(function(s){ return s.wali_id===state.wali; })[0];
+    var r = L.rekapSiswa(anak.id), st = L.statusHarian(anak.id,H);
+    var nt = L.notifikasi(H).filter(function(n){ return n.siswa.id===anak.id; }).map(function(n){ return '<li><b>'+n.jam+'</b> '+esc(n.teks)+'</li>'; }).join('') || '<li>Belum ada notifikasi.</li>';
+    var lain = D.siswa.filter(function(s){ return s.wali_id!==state.wali; })[0];
+    return '<h2>Layar wali murid (ponsel)</h2><label>Masuk sebagai <select id="f-wali">'+opts+'</select></label>'+
+      '<div class="phone"><div class="ph-top">SIAP Sekolah &middot; Wali</div><div class="ph-body">'+
+      '<p class="ph-name">'+esc(anak.nama)+' &middot; '+anak.kelas+'</p>'+
+      '<div class="ph-today">Hari ini ('+tgl(H)+'): '+badge(st)+' '+(st?LBL[st]:'tidak aktif')+'</div>'+
+      '<div class="ph-grid"><div>H<br><b>'+r.H+'</b></div><div>T<br><b>'+r.T+'</b></div><div>S<br><b>'+r.S+'</b></div><div>I<br><b>'+r.I+'</b></div><div>A<br><b>'+r.A+'</b></div></div>'+
+      '<p>Kehadiran periode ini: <b id="w-persen">'+pct(r.persen)+'%</b></p><h4>Notifikasi</h4><ul class="list small">'+nt+'</ul>'+
+      '<button class="btn sm" id="w-izin">Ajukan izin + unggah surat (contoh)</button> <button class="btn sm ghost" id="w-lain">Coba buka data anak lain</button><p id="w-hasil" class="msg"></p>'+
+      '</div></div><p class="note">Wali hanya melihat data anaknya sendiri (aturan akses per wali). Uji: tombol &ldquo;Coba buka data anak lain&rdquo; harus ditolak ('+esc(lain.nama)+').</p>';
+  }
+  function notif(){
+    var n = L.notifikasi(H);
+    var cnt = {tiba:0,pulang:0,alpa:0,izin:0,menunggu:0}; n.forEach(function(x){ cnt[x.jenis]++; });
+    return '<h2>Daftar notifikasi wali &middot; '+tgl(H)+'</h2><p class="note">Di Paket Awal, notifikasi tampil di aplikasi wali; tombol WhatsApp membuka pesan siap kirim (klik-kirim), bukan pengiriman massal otomatis.</p>'+
+      '<div class="kpi small">'+Object.keys(cnt).map(function(k){ return '<div class="k"><span>'+k+'</span><b id="n-'+k+'">'+cnt[k]+'</b></div>'; }).join('')+'</div>'+
+      '<ul class="list" id="notif-list">'+n.slice(0,60).map(function(x){ return '<li class="n-'+x.jenis+'"><b>'+x.jam+'</b> &middot; '+esc(x.teks)+' <small>&rarr; '+esc(x.siswa.wali)+' '+esc(x.siswa.wa_wali)+'</small></li>'; }).join('')+'</ul>';
+  }
+  // Uji otomatis
+  function uji(){
+    var T = [];
+    function cek(id, nama, hasil, harap){ T.push({id:id, nama:nama, hasil:hasil, harap:harap, ok: JSON.stringify(hasil)===JSON.stringify(harap)}); }
+    cek('N1','Scan 06:52 = Hadir', L.statusHarian('S01',H), 'H');
+    cek('N2','Scan 07:14 (> 07:10) = Terlambat', L.statusHarian('S02',H), 'T');
+    cek('N3','Sakit disetujui + surat = S', L.statusHarian('S04',H), 'S');
+    var k = L.rekapKelas('XI-1'); cek('N4','Rekap XI-1: % hadir', k.persen, window.EXP.kelas['XI-1'].persen);
+    cek('N5','Notifikasi pulang S01 15:05', L.notifikasi(H).filter(function(n){ return n.siswa.id==='S01' && n.jenis==='pulang'; }).length, 1);
+    cek('E1','Mutasi keluar S06: hari efektif 9, 13 Nov tidak dihitung', [L.rekapSiswa('S06').efektif, L.statusHarian('S06','2026-11-13')], [9, null]);
+    var before = D.scan.length, r = L.tambahScan('S01',H,'masuk','07:20');
+    cek('E2','Scan masuk ganda ditolak', [r.ok, D.scan.length===before], [false, true]);
+    cek('E3','Koreksi bulan terkunci: guru ditolak, TU tanpa alasan ditolak, TU + alasan boleh',
+        [L.bolehUbah('guru',D.guru[0],'S02',true,'salah pindai kartu'), L.bolehUbah('tu',D.guru[2],'S02',true,''), L.bolehUbah('tu',D.guru[2],'S02',true,'salah pindai kartu QR')], [false,false,true]);
+    cek('E4','Wali W01 membuka data anak lain ditolak', [L.bolehLihat('wali',{wali_id:'W01'},'S01'), L.bolehLihat('wali',{wali_id:'W01'},'S02')], [true,false]);
+    cek('E5','Guru XI-2 mengubah data XI-1 ditolak', [L.bolehUbah('guru',D.guru[1],'S01',false), L.bolehUbah('guru',D.guru[1],'S20',false)], [false,true]);
+    cek('E6','Izin menunggu = tetap A sampai disetujui', L.statusHarian('S07',H), 'A');
+    var ok = T.filter(function(t){ return t.ok; }).length;
+    window.HASIL_UJI = {ok:ok, total:T.length, detail:T};
+    return '<h2>Daftar uji otomatis</h2><p id="uji-ringkas"><b>'+ok+' / '+T.length+' lulus</b></p><div class="tw"><table><thead><tr><th>ID</th><th>Uji</th><th>Hasil</th><th>Harapan</th><th></th></tr></thead><tbody>'+
+      T.map(function(t){ return '<tr><td>'+t.id+'</td><td>'+esc(t.nama)+'</td><td>'+esc(JSON.stringify(t.hasil))+'</td><td>'+esc(JSON.stringify(t.harap))+'</td><td>'+(t.ok?'&#10004;':'&#10008;')+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  }
+  var SCR = {beranda:beranda, siswa:daftar, isian:isian, wali:wali, notif:notif, uji:uji};
+  function render(){
+    $('#main').innerHTML = SCR[state.layar]();
+    document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-l')===state.layar); });
+    bind();
+  }
+  function bind(){
+    var fk = $('#f-kelas'); if (fk){ fk.value = state.kelas; fk.onchange = function(){ state.kelas = fk.value; render(); }; }
+    var ex = $('#ekspor'); if (ex) ex.onclick = function(){ alert('Demo: di aplikasi, rekap diekspor ke CSV/Excel milik sekolah. Tidak ada file yang dibuat di sini.'); };
+    var fu = $('#f-user'); if (fu){ fu.value = String(D.guru.indexOf(state.user)); fu.onchange = function(){ state.user = D.guru[parseInt(fu.value,10)]; state.peran = state.user.kelas ? 'guru' : 'tu'; render(); }; }
+    var fs = $('#f-scan'); if (fs) fs.onclick = function(){
+      var nis = $('#f-nis').value.trim().toUpperCase(), s = D.siswa.filter(function(x){ return x.nis===nis; })[0], out = $('#f-hasil');
+      if (!s){ out.textContent = 'NIS tidak ditemukan.'; return; }
+      if (!L.aktif(s,H)){ out.textContent = 'Ditolak: siswa tidak aktif pada tanggal ini (mutasi).'; return; }
+      if (!L.bolehUbah(state.peran,state.user,s.id,false)){ out.textContent = 'Ditolak: guru hanya boleh mengisi kelas sendiri.'; return; }
+      var r = L.tambahScan(s.id,H,$('#f-jenis').value,$('#f-jam').value); out.textContent = s.nama+': '+r.pesan+' Status hari ini: '+L.statusHarian(s.id,H);
+    };
+    document.querySelectorAll('[data-setuju]').forEach(function(b){ b.onclick = function(){
+      var iz = D.izin.filter(function(x){ return x.id===b.getAttribute('data-setuju'); })[0], s = L.siswa(iz.siswa);
+      if (!L.bolehUbah(state.peran,state.user,s.id,false)){ alert('Ditolak: hanya wali kelas '+s.kelas+' atau TU.'); return; }
+      iz.status = 'disetujui'; state.log.push('Izin '+iz.id+' disetujui oleh '+state.user.nama); render(); }; });
+    var kc = $('#k-coba'); if (kc) kc.onclick = function(){
+      var a = $('#k-alasan').value, ok = L.bolehUbah(state.peran,state.user,'S02',state.terkunci,a);
+      $('#k-hasil').textContent = ok ? 'Boleh: koreksi tercatat di log (versi rekap baru).' : 'Ditolak: bulan terkunci. Hanya TU dengan alasan minimal 10 huruf.';
+      if (ok) state.log.push('Koreksi S02 '+H+' oleh '+state.user.nama+' · alasan: '+a);
+    };
+    var fw = $('#f-wali'); if (fw) fw.onchange = function(){ state.wali = fw.value; render(); };
+    var wl = $('#w-lain'); if (wl) wl.onclick = function(){ var lain = D.siswa.filter(function(s){ return s.wali_id!==state.wali; })[0];
+      $('#w-hasil').textContent = L.bolehLihat('wali',{wali_id:state.wali},lain.id) ? 'GAGAL: data anak lain terbuka!' : 'Ditolak: wali hanya dapat membuka data anaknya sendiri.'; };
+    var wi = $('#w-izin'); if (wi) wi.onclick = function(){ $('#w-hasil').textContent = 'Demo: pengajuan izin + foto surat dari kamera ponsel akan berstatus "menunggu" sampai disetujui wali kelas.'; };
+  }
+  document.querySelectorAll('nav button').forEach(function(b){ b.onclick = function(){ state.layar = b.getAttribute('data-l'); render(); window.scrollTo(0,0); }; });
+  render();
+  window.APP = {go:function(l){ state.layar=l; render(); }, L:L, D:D};
+})();
+</script></body></html>

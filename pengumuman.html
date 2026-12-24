@@ -1,0 +1,974 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo SIAP Sekolah &middot; Komunikasi &amp; Pengumuman</title>
+<style>
+:root{--navy:#0A1F4D;--biru:#0B5ED7;--bt:#1590E8;--cyan:#22C7F5;--muda:#E6F5FD;--garis:#D6E6F7;--teks:#1E2B45;--abu:#46597A;--bg:#F3F9FE}
+*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--bg);font-size:15px;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--garis);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px}.brand img{height:44px;width:auto}.brand b{display:block;color:var(--navy);font-size:20px;line-height:1.1}.brand small{color:#1E73D8;font-size:12px}
+.app{margin-left:auto;text-align:right}.app b{color:var(--navy)}.app small{display:block;color:var(--abu);font-size:12px}
+.ribbon{background:var(--navy);color:#fff;text-align:center;font-size:12px;padding:5px 8px;letter-spacing:.3px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--garis)}
+nav button{border:1px solid var(--garis);background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;color:var(--navy)}
+nav button.on{background:var(--biru);color:#fff;border-color:var(--biru)}
+main{max-width:1080px;margin:0 auto;padding:16px}
+h2{color:var(--navy);margin:6px 0 2px}.sub{color:var(--abu);margin:0 0 14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.kpi div{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px}.kpi small{color:var(--abu);display:block}.kpi b{font-size:28px;color:var(--navy);display:block}.kpi em{font-style:normal;color:var(--abu);font-size:13px}
+.card{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px;margin-bottom:14px}.card h3{margin:0 0 10px;color:var(--navy);font-size:17px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{background:var(--navy);color:#fff;text-align:left;padding:8px;font-weight:600}td{padding:8px;border-bottom:1px solid var(--garis);vertical-align:top}tr:nth-child(even) td{background:#F7FBFF}
+tr.mut td{color:#8a94a8;text-decoration:line-through}
+.bd{display:inline-block;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:700}.bd.g{background:#DDF5E6;color:#14703A}.bd.y{background:#FFF1D1;color:#8A5B00}.bd.r{background:#FDE2E2;color:#A12020}
+.tag{background:var(--muda);color:var(--biru);border-radius:8px;padding:1px 6px;font-size:11px}
+.note{color:var(--abu);font-size:13px;margin:8px 0 0}
+label{display:block;margin:0 0 10px;font-size:14px;color:var(--navy);font-weight:600}input,select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--garis);border-radius:10px;font:inherit;font-weight:400}
+.btn{background:var(--biru);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}.btn.sm{padding:6px 12px;font-size:13px}
+.lnk{background:none;border:0;color:var(--biru);font:inherit;font-size:13px;cursor:pointer;padding:2px;text-decoration:underline}
+.msg{margin-top:10px;font-size:14px}.msg.ok{color:#14703A}.msg.err{color:#A12020}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.grid2{grid-template-columns:1fr}.app{margin-left:0;text-align:left}}
+.prev{background:var(--muda);border-radius:12px;padding:16px}.prev small{display:block;color:var(--abu)}.prev b{display:block;font-size:24px;color:var(--navy)}
+.cks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px}.ck{font-weight:400;display:flex;gap:8px;align-items:center}.ck input{width:auto;display:inline;margin:0}
+.phone{max-width:360px;margin:8px auto;border:10px solid var(--navy);border-radius:28px;background:#fff;padding:0 12px 14px;min-height:480px}
+.ph-top{background:linear-gradient(135deg,#0B4FC4,#1590E8 55%,#22C7F5);color:#fff;margin:0 -12px 8px;padding:12px;border-radius:16px 16px 0 0;font-weight:700}
+.anak{font-size:13px;color:var(--abu)}.pi{border:1px solid var(--garis);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}
+.pi small{display:block;color:var(--abu);font-size:12px}.pi.unread{border-left:4px solid var(--cyan)}.ok2{color:#14703A;font-size:12px}.kf{width:100%;font-size:13px}
+.log{padding-left:18px;font-size:14px}footer{text-align:center;color:var(--abu);font-size:12px;padding:20px 16px 30px}
+
+body{background:linear-gradient(180deg,#EAF5FE 0,#F3F9FE 260px)}
+.hero{background:linear-gradient(135deg,#0B4FC4 0%,#1590E8 55%,#22C7F5 100%);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+.hero h1{margin:0;font-size:22px}.hero p{margin:4px 0 0;opacity:.95}
+.kpi div{box-shadow:0 2px 10px rgba(10,31,77,.06)}.card{box-shadow:0 2px 10px rgba(10,31,77,.05)}
+header .brand img,header .merek img{height:46px!important;width:auto!important}header .brand b,header .merek b{color:#0A1F4D!important;font-weight:800!important;letter-spacing:.04em}header .brand small,header .merek small{color:#1E73D8!important}
+</style></head><body>
+<header><div class="brand"><img src="data:image/png;base64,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" alt="Logo Dibgi PT Digital Abadi Gemilang" height="44"><div><b>DIBGI</b><small>PT Digital Abadi Gemilang</small></div></div>
+<div class="app"><b>SIAP Sekolah</b><small>Komunikasi &amp; Pengumuman · SMA</small></div></header>
+<div class="ribbon">DEMO &middot; data fiktif &middot; tampilan akhir dapat berbeda</div>
+<nav><button data-s="beranda">Beranda</button><button data-s="data">Data siswa</button><button data-s="form">Form TU/guru</button><button data-s="wali">Layar wali</button><button data-s="notif">Notifikasi</button><button data-s="uji">Daftar uji</button></nav>
+<main id="main"></main>
+<footer>SIAP Sekolah oleh DIBGI &middot; PT Digital Abadi Gemilang &middot; Halaman demo: semua nama dan angka fiktif &middot; Pertanyaan: WhatsApp <a href="https://wa.me/6281197300300">081197300300</a></footer>
+<script type="application/json" id="data">{
+ "kode": "SIAP-07",
+ "sekolah": "SMA Contoh Nusantara (fiktif)",
+ "kelas": [
+  {
+   "kelas": "X-1",
+   "wali_kelas": "Ibu Ratna Sari"
+  },
+  {
+   "kelas": "XI-2",
+   "wali_kelas": "Bpk. Hendra Wijaya"
+  },
+  {
+   "kelas": "XII-1",
+   "wali_kelas": "Ibu Melati Kusuma"
+  }
+ ],
+ "siswa": [
+  {
+   "id": "S01",
+   "nama": "Aditya Pratama",
+   "kelas": "X-1",
+   "wali": "W01",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S02",
+   "nama": "Bunga Lestari",
+   "kelas": "X-1",
+   "wali": "W02",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S03",
+   "nama": "Cahyo Nugroho",
+   "kelas": "X-1",
+   "wali": "W03",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S04",
+   "nama": "Dinda Maharani",
+   "kelas": "X-1",
+   "wali": "W04",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S05",
+   "nama": "Eko Saputra",
+   "kelas": "X-1",
+   "wali": "W05",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S06",
+   "nama": "Fitri Handayani",
+   "kelas": "X-1",
+   "wali": "W06",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S07",
+   "nama": "Galih Ramadhan",
+   "kelas": "X-1",
+   "wali": "W07",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S08",
+   "nama": "Hana Puspita",
+   "kelas": "X-1",
+   "wali": "W08",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S09",
+   "nama": "Irfan Hakim",
+   "kelas": "X-1",
+   "wali": "W09",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S10",
+   "nama": "Jihan Aulia",
+   "kelas": "X-1",
+   "wali": "W10",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S11",
+   "nama": "Kevin Santoso",
+   "kelas": "X-1",
+   "wali": "W11",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S12",
+   "nama": "Laras Wulandari",
+   "kelas": "XI-2",
+   "wali": "W12",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S13",
+   "nama": "Miko Firmansyah",
+   "kelas": "XI-2",
+   "wali": "W13",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S14",
+   "nama": "Nadia Safitri",
+   "kelas": "XI-2",
+   "wali": "W14",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S15",
+   "nama": "Oki Setiawan",
+   "kelas": "XI-2",
+   "wali": "W15",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S16",
+   "nama": "Putri Anggraini",
+   "kelas": "XI-2",
+   "wali": "W16",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S17",
+   "nama": "Rafi Kurniawan",
+   "kelas": "XI-2",
+   "wali": "W17",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S18",
+   "nama": "Salsa Amelia",
+   "kelas": "XI-2",
+   "wali": "W18",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S19",
+   "nama": "Tegar Wibowo",
+   "kelas": "XI-2",
+   "wali": "W19",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S20",
+   "nama": "Umi Kalsum",
+   "kelas": "XI-2",
+   "wali": "W20",
+   "status": "mutasi",
+   "tgl_keluar": "2026-11-18"
+  },
+  {
+   "id": "S21",
+   "nama": "Vino Pradipta",
+   "kelas": "XI-2",
+   "wali": "W21",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S22",
+   "nama": "Wulan Sari",
+   "kelas": "XI-2",
+   "wali": "W22",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S23",
+   "nama": "Yoga Permana",
+   "kelas": "XII-1",
+   "wali": "W12",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S24",
+   "nama": "Zahra Nabila",
+   "kelas": "XII-1",
+   "wali": "W23",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S25",
+   "nama": "Arif Budiman",
+   "kelas": "XII-1",
+   "wali": "W24",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S26",
+   "nama": "Bella Oktavia",
+   "kelas": "XII-1",
+   "wali": "W25",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S27",
+   "nama": "Candra Gunawan",
+   "kelas": "XII-1",
+   "wali": "W26",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S28",
+   "nama": "Dewi Rahayu",
+   "kelas": "XII-1",
+   "wali": "W27",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S29",
+   "nama": "Fajar Hidayat",
+   "kelas": "XII-1",
+   "wali": "W28",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S30",
+   "nama": "Gita Paramita",
+   "kelas": "XII-1",
+   "wali": "W29",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S31",
+   "nama": "Hendra Saputro",
+   "kelas": "XII-1",
+   "wali": "W30",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S32",
+   "nama": "Intan Permata",
+   "kelas": "XII-1",
+   "wali": "W31",
+   "status": "aktif",
+   "tgl_keluar": ""
+  },
+  {
+   "id": "S33",
+   "nama": "Joko Susilo",
+   "kelas": "XII-1",
+   "wali": "W32",
+   "status": "aktif",
+   "tgl_keluar": ""
+  }
+ ],
+ "wali": [
+  {
+   "id": "W01",
+   "nama": "Bpk. Slamet Riyadi",
+   "wa": "[contoh WA wali W01]"
+  },
+  {
+   "id": "W02",
+   "nama": "Ibu Sumarni",
+   "wa": "[contoh WA wali W02]"
+  },
+  {
+   "id": "W03",
+   "nama": "Bpk. Darmawan",
+   "wa": "[contoh WA wali W03]"
+  },
+  {
+   "id": "W04",
+   "nama": "Ibu Yuliani",
+   "wa": "[contoh WA wali W04]"
+  },
+  {
+   "id": "W05",
+   "nama": "Bpk. Sugeng",
+   "wa": "[contoh WA wali W05]"
+  },
+  {
+   "id": "W06",
+   "nama": "Ibu Kartini",
+   "wa": "[contoh WA wali W06]"
+  },
+  {
+   "id": "W07",
+   "nama": "Bpk. Rahmat",
+   "wa": "[contoh WA wali W07]"
+  },
+  {
+   "id": "W08",
+   "nama": "Ibu Wahyuni",
+   "wa": "[contoh WA wali W08]"
+  },
+  {
+   "id": "W09",
+   "nama": "Bpk. Hasan",
+   "wa": "[contoh WA wali W09]"
+  },
+  {
+   "id": "W10",
+   "nama": "Ibu Nurhayati",
+   "wa": "[contoh WA wali W10]"
+  },
+  {
+   "id": "W11",
+   "nama": "Bpk. Budi Santoso",
+   "wa": "[contoh WA wali W11]"
+  },
+  {
+   "id": "W12",
+   "nama": "Ibu Endang Lestari",
+   "wa": "[contoh WA wali W12]"
+  },
+  {
+   "id": "W13",
+   "nama": "Bpk. Firman",
+   "wa": "[contoh WA wali W13]"
+  },
+  {
+   "id": "W14",
+   "nama": "Ibu Siti Aminah",
+   "wa": "[contoh WA wali W14]"
+  },
+  {
+   "id": "W15",
+   "nama": "Bpk. Teguh",
+   "wa": "[contoh WA wali W15]"
+  },
+  {
+   "id": "W16",
+   "nama": "Ibu Ratnasari",
+   "wa": "[contoh WA wali W16]"
+  },
+  {
+   "id": "W17",
+   "nama": "Bpk. Kurnia",
+   "wa": "[contoh WA wali W17]"
+  },
+  {
+   "id": "W18",
+   "nama": "Ibu Amelia",
+   "wa": "[contoh WA wali W18]"
+  },
+  {
+   "id": "W19",
+   "nama": "Bpk. Wibisono",
+   "wa": "[contoh WA wali W19]"
+  },
+  {
+   "id": "W20",
+   "nama": "Ibu Kalsum",
+   "wa": "[contoh WA wali W20]"
+  },
+  {
+   "id": "W21",
+   "nama": "Bpk. Pradipta",
+   "wa": "[contoh WA wali W21]"
+  },
+  {
+   "id": "W22",
+   "nama": "Ibu Sari Dewi",
+   "wa": "[contoh WA wali W22]"
+  },
+  {
+   "id": "W23",
+   "nama": "Bpk. Permadi",
+   "wa": "[contoh WA wali W23]"
+  },
+  {
+   "id": "W24",
+   "nama": "Ibu Nabila",
+   "wa": "[contoh WA wali W24]"
+  },
+  {
+   "id": "W25",
+   "nama": "Bpk. Budiman",
+   "wa": "[contoh WA wali W25]"
+  },
+  {
+   "id": "W26",
+   "nama": "Ibu Oktaviani",
+   "wa": "[contoh WA wali W26]"
+  },
+  {
+   "id": "W27",
+   "nama": "Bpk. Gunadi",
+   "wa": "[contoh WA wali W27]"
+  },
+  {
+   "id": "W28",
+   "nama": "Ibu Rahayu",
+   "wa": "[contoh WA wali W28]"
+  },
+  {
+   "id": "W29",
+   "nama": "Bpk. Hidayat",
+   "wa": "[contoh WA wali W29]"
+  },
+  {
+   "id": "W30",
+   "nama": "Ibu Paramita",
+   "wa": "[contoh WA wali W30]"
+  },
+  {
+   "id": "W31",
+   "nama": "Bpk. Saputro",
+   "wa": "[contoh WA wali W31]"
+  },
+  {
+   "id": "W32",
+   "nama": "Ibu Permatasari",
+   "wa": "[contoh WA wali W32]"
+  }
+ ],
+ "pengumuman": [
+  {
+   "id": "P1",
+   "judul": "Jadwal Penilaian Akhir Semester Ganjil 2026/2027",
+   "sasaran": "sekolah",
+   "nilai": "",
+   "pengirim": "TU",
+   "kirim": "2026-11-20T07:00",
+   "jenis": "info"
+  },
+  {
+   "id": "P2",
+   "judul": "Pertemuan orang tua kelas XII: rencana setelah lulus",
+   "sasaran": "angkatan",
+   "nilai": "XII",
+   "pengirim": "Kepala Sekolah",
+   "kirim": "2026-11-23T13:00",
+   "jenis": "info"
+  },
+  {
+   "id": "P3",
+   "judul": "Undangan rapat wali kelas XI-2, Sabtu 21 Nov 2026 pukul 09.00",
+   "sasaran": "kelas",
+   "nilai": "XI-2",
+   "pengirim": "Wali kelas XI-2",
+   "kirim": "2026-11-16T15:00",
+   "jenis": "rapat",
+   "rapat": "2026-11-21T09:00"
+  },
+  {
+   "id": "P4",
+   "judul": "Konfirmasi pengambilan kartu ujian",
+   "sasaran": "wali",
+   "nilai": "W05",
+   "pengirim": "TU",
+   "kirim": "2026-11-24T10:00",
+   "jenis": "info"
+  }
+ ],
+ "baca": [
+  {
+   "p": "P1",
+   "w": "W01",
+   "t": "2026-11-20T07:15"
+  },
+  {
+   "p": "P1",
+   "w": "W02",
+   "t": "2026-11-20T13:33"
+  },
+  {
+   "p": "P1",
+   "w": "W03",
+   "t": "2026-11-21T23:00"
+  },
+  {
+   "p": "P1",
+   "w": "W04",
+   "t": "2026-11-20T08:09"
+  },
+  {
+   "p": "P1",
+   "w": "W05",
+   "t": "2026-11-20T14:27"
+  },
+  {
+   "p": "P1",
+   "w": "W07",
+   "t": "2026-11-20T09:03"
+  },
+  {
+   "p": "P1",
+   "w": "W08",
+   "t": "2026-11-20T15:21"
+  },
+  {
+   "p": "P1",
+   "w": "W10",
+   "t": "2026-11-20T09:57"
+  },
+  {
+   "p": "P1",
+   "w": "W11",
+   "t": "2026-11-20T16:15"
+  },
+  {
+   "p": "P1",
+   "w": "W13",
+   "t": "2026-11-20T10:51"
+  },
+  {
+   "p": "P1",
+   "w": "W14",
+   "t": "2026-11-21T20:00"
+  },
+  {
+   "p": "P1",
+   "w": "W16",
+   "t": "2026-11-20T11:45"
+  },
+  {
+   "p": "P1",
+   "w": "W17",
+   "t": "2026-11-21T21:00"
+  },
+  {
+   "p": "P1",
+   "w": "W19",
+   "t": "2026-11-20T12:39"
+  },
+  {
+   "p": "P1",
+   "w": "W21",
+   "t": "2026-11-20T07:15"
+  },
+  {
+   "p": "P1",
+   "w": "W22",
+   "t": "2026-11-20T13:33"
+  },
+  {
+   "p": "P1",
+   "w": "W23",
+   "t": "2026-11-21T23:00"
+  },
+  {
+   "p": "P1",
+   "w": "W24",
+   "t": "2026-11-20T08:09"
+  },
+  {
+   "p": "P1",
+   "w": "W25",
+   "t": "2026-11-20T14:27"
+  },
+  {
+   "p": "P1",
+   "w": "W27",
+   "t": "2026-11-20T09:03"
+  },
+  {
+   "p": "P1",
+   "w": "W28",
+   "t": "2026-11-20T15:21"
+  },
+  {
+   "p": "P1",
+   "w": "W30",
+   "t": "2026-11-20T09:57"
+  },
+  {
+   "p": "P1",
+   "w": "W31",
+   "t": "2026-11-20T16:15"
+  },
+  {
+   "p": "P2",
+   "w": "W12",
+   "t": "2026-11-23T22:15"
+  },
+  {
+   "p": "P2",
+   "w": "W23",
+   "t": "2026-11-23T19:33"
+  },
+  {
+   "p": "P2",
+   "w": "W24",
+   "t": "2026-11-25T05:00"
+  },
+  {
+   "p": "P2",
+   "w": "W25",
+   "t": "2026-11-23T14:09"
+  },
+  {
+   "p": "P2",
+   "w": "W26",
+   "t": "2026-11-23T20:27"
+  },
+  {
+   "p": "P2",
+   "w": "W28",
+   "t": "2026-11-23T15:03"
+  },
+  {
+   "p": "P2",
+   "w": "W29",
+   "t": "2026-11-23T21:21"
+  },
+  {
+   "p": "P2",
+   "w": "W31",
+   "t": "2026-11-23T15:57"
+  },
+  {
+   "p": "P2",
+   "w": "W32",
+   "t": "2026-11-23T22:15"
+  },
+  {
+   "p": "P3",
+   "w": "W12",
+   "t": "2026-11-16T17:57"
+  },
+  {
+   "p": "P3",
+   "w": "W13",
+   "t": "2026-11-17T00:15"
+  },
+  {
+   "p": "P3",
+   "w": "W15",
+   "t": "2026-11-16T18:51"
+  },
+  {
+   "p": "P3",
+   "w": "W16",
+   "t": "2026-11-18T04:00"
+  },
+  {
+   "p": "P3",
+   "w": "W18",
+   "t": "2026-11-16T19:45"
+  },
+  {
+   "p": "P3",
+   "w": "W19",
+   "t": "2026-11-18T05:00"
+  },
+  {
+   "p": "P3",
+   "w": "W21",
+   "t": "2026-11-16T20:39"
+  },
+  {
+   "p": "P3",
+   "w": "W22",
+   "t": "2026-11-18T06:00"
+  },
+  {
+   "p": "P4",
+   "w": "W05",
+   "t": "2026-11-24T16:33"
+  },
+  {
+   "p": "P1",
+   "w": "W03",
+   "t": "2026-11-21T23:40"
+  }
+ ],
+ "konfirmasi": {
+  "W12": "Tidak",
+  "W13": "Hadir",
+  "W14": "Belum",
+  "W15": "Hadir",
+  "W16": "Hadir",
+  "W17": "Tidak",
+  "W18": "Hadir",
+  "W19": "Belum",
+  "W20": "Hadir",
+  "W21": "Hadir",
+  "W22": "Tidak"
+ },
+ "hadir": [
+  "W14",
+  "W15",
+  "W16",
+  "W18",
+  "W20",
+  "W21"
+ ],
+ "rapat_lalu": {
+  "judul": "Rapat wali XI-2 bulan Agustus (dicatat manual di kertas, contoh)",
+  "diundang": 11,
+  "hadir": 6
+ },
+ "acuan": "2026-11-25T12:00"
+}</script>
+<script>
+// ===== Logika SIAP Sekolah · semua hitungan oleh kode, bukan AI =====
+const L = {};
+L.T = s => new Date(s.length === 10 ? s + "T00:00" : s);
+L.aktifPada = (s, t) => s.status === "aktif" || (s.tgl_keluar && L.T(s.tgl_keluar) > t);
+// Aturan 1: sasaran = wali unik yang punya >=1 anak AKTIF dalam cakupan pada saat dikirim
+L.sasaran = (D, p) => {
+  if (p.sasaran === "wali") return [p.nilai];
+  const t = L.T(p.kirim), ws = [];
+  D.siswa.forEach(s => {
+    if (!L.aktifPada(s, t)) return;
+    if (p.sasaran === "angkatan" && !s.kelas.startsWith(p.nilai + "-")) return;
+    if (p.sasaran === "kelas" && s.kelas !== p.nilai) return;
+    if (!ws.includes(s.wali)) ws.push(s.wali);
+  });
+  return ws.sort();
+};
+// Aturan 2: dibaca = peristiwa buka PERTAMA per wali per pengumuman (ganda diabaikan), di antara waktu kirim dan acuan
+// % dibaca 24 jam = wali yang membuka <= 24 jam setelah kirim / jumlah penerima x 100, dibulatkan 1 desimal
+L.r1 = x => Math.round(x * 10) / 10;
+L.hitung = (D, p) => {
+  const tg = L.sasaran(D, p), t0 = L.T(p.kirim), ac = L.T(D.acuan), first = {};
+  [...D.baca].sort((a, b) => a.t < b.t ? -1 : a.t > b.t ? 1 : 0).forEach(b => {
+    if (b.p !== p.id || !tg.includes(b.w)) return;
+    const tb = L.T(b.t);
+    if (tb < t0 || tb > ac) return;
+    if (!(b.w in first)) first[b.w] = tb;
+  });
+  const d24 = Object.keys(first).filter(w => (first[w] - t0) <= 86400000);
+  return { penerima: tg.length, dibaca: Object.keys(first).length, dibaca24: d24.length,
+    pct24: tg.length ? L.r1(d24.length / tg.length * 100) : 0, belum: tg.filter(w => !(w in first)).sort(), first };
+};
+L.total = D => {
+  let p = 0, d = 0;
+  D.pengumuman.forEach(x => { const h = L.hitung(D, x); p += h.penerima; d += h.dibaca24; });
+  return { penerima: p, dibaca24: d, pct24: p ? L.r1(d / p * 100) : 0 };
+};
+// Aturan 3: rapat. % hadir = hadir aktual (dicentang TU/wali kelas di lokasi) / wali diundang x 100
+L.rapat = D => {
+  const k = D.konfirmasi, ws = Object.keys(k), h = D.hadir;
+  const c = v => ws.filter(w => k[w] === v).length;
+  const pct = ws.length ? L.r1(h.length / ws.length * 100) : 0, lalu = L.r1(D.rapat_lalu.hadir / D.rapat_lalu.diundang * 100);
+  return { diundang: ws.length, konf_hadir: c("Hadir"), konf_tidak: c("Tidak"), konf_belum: c("Belum"), hadir: h.length, pct_hadir: pct,
+    konf_tapi_absen: ws.filter(w => k[w] === "Hadir" && !h.includes(w)).sort(), datang_tanpa_konf: h.filter(w => k[w] !== "Hadir").sort(),
+    pct_lalu: lalu, selisih_poin: L.r1(pct - lalu) };
+};
+// Aturan 4: hak akses
+L.anakWali = (D, w) => D.siswa.filter(s => s.wali === w);
+L.bolehLihat = (D, w, p) => {
+  if (!L.sasaran(D, p).includes(w)) return { ok: false, pesan: "Ditolak: pengumuman ini bukan untuk wali " + w };
+  return { ok: true, pesan: "Boleh dibuka" };
+};
+L.bolehKirim = (D, peran, kelasGuru, p) => {
+  if (peran === "TU" || peran === "Kepala Sekolah") return { ok: true, pesan: "Boleh kirim" };
+  if (peran === "Guru" && p.sasaran === "kelas" && p.nilai === kelasGuru) return { ok: true, pesan: "Boleh kirim" };
+  if (peran === "Guru" && p.sasaran === "wali" && L.anakWali(D, p.nilai).some(s => s.kelas === kelasGuru && s.status === "aktif")) return { ok: true, pesan: "Boleh kirim" };
+  return { ok: false, pesan: "Ditolak: wali kelas " + kelasGuru + " hanya boleh mengirim ke kelasnya sendiri" };
+};
+// Aturan 5: pengumuman terkirim dikunci; koreksi = ralat baru yang menautkan aslinya
+L.ubah = (p) => p.kirim ? { ok: false, pesan: "Ditolak: pengumuman sudah terkirim dan dikunci. Buat ralat." } : { ok: true, pesan: "Draf diubah" };
+L.ralat = (D, p, judul, kirim) => ({ id: p.id + "-R", judul: "RALAT: " + judul, sasaran: p.sasaran, nilai: p.nilai, pengirim: p.pengirim, kirim, jenis: p.jenis, ralat_dari: p.id });
+// Validasi isian form
+L.validasi = f => {
+  const e = [];
+  if (!f.judul || f.judul.trim().length < 5) e.push("Judul minimal 5 huruf");
+  if (f.judul && f.judul.length > 120) e.push("Judul maksimal 120 huruf");
+  if (!["sekolah", "angkatan", "kelas", "wali"].includes(f.sasaran)) e.push("Pilih sasaran");
+  if (f.sasaran !== "sekolah" && !f.nilai) e.push("Pilih angkatan/kelas/wali");
+  if (f.jenis === "rapat" && !f.rapat) e.push("Isi tanggal dan jam rapat");
+  return e;
+};
+// ===== Daftar uji: 5 normal + 5 pengecualian (hasil diharapkan bisa dicek manual) =====
+L.uji = D => {
+  const P = id => D.pengumuman.find(p => p.id === id), out = [];
+  const add = (no, jenis, nama, harap, dapat) => out.push({ no, jenis, nama, harap: String(harap), dapat: String(dapat), lulus: String(harap) === String(dapat) });
+  const h1 = L.hitung(D, P("P1")), h2 = L.hitung(D, P("P2")), h3 = L.hitung(D, P("P3")), h4 = L.hitung(D, P("P4")), r = L.rapat(D);
+  add("N1", "Normal", "P1 seluruh sekolah: % dibaca 24 jam", "19/31 = 61.3%", `${h1.dibaca24}/${h1.penerima} = ${h1.pct24}%`);
+  add("N2", "Normal", "P2 angkatan XII: % dibaca 24 jam", "8/11 = 72.7%", `${h2.dibaca24}/${h2.penerima} = ${h2.pct24}%`);
+  add("N3", "Normal", "P3 rapat XI-2: konfirmasi Hadir/Tidak/Belum", "6/3/2", `${r.konf_hadir}/${r.konf_tidak}/${r.konf_belum}`);
+  add("N4", "Normal", "P3 rapat XI-2: hadir aktual", "6/11 = 54.5%", `${r.hadir}/${r.diundang} = ${r.pct_hadir}%`);
+  add("N5", "Normal", "P4 satu wali (W05): sudah dibaca", "1/1 = 100%", `${h4.dibaca}/${h4.penerima} = ${h4.pct24}%`);
+  add("E1", "Pengecualian", "Siswa mutasi 18 Nov (S20): wali W20 tidak menerima P1, tetap tercatat di P3", "P1 tanpa W20; P3 dengan W20", `P1 ${L.sasaran(D, P("P1")).includes("W20") ? "dengan" : "tanpa"} W20; P3 ${L.sasaran(D, P("P3")).includes("W20") ? "dengan" : "tanpa"} W20`);
+  add("E2", "Pengecualian", "Input ganda: W03 membuka P1 dua kali dihitung sekali", "1", D.baca.filter(b => b.p === "P1" && b.w === "W03").length > 1 && h1.first["W03"] ? 1 : 0);
+  add("E3", "Pengecualian", "Koreksi P1 setelah terkirim", "Ditolak: pengumuman sudah terkirim dan dikunci. Buat ralat.", L.ubah(P("P1")).pesan);
+  add("E4", "Pengecualian", "Wali W05 (anak di X-1) membuka P3 milik XI-2", "Ditolak: pengumuman ini bukan untuk wali W05", L.bolehLihat(D, "W05", P("P3")).pesan);
+  add("E5", "Pengecualian", "Wali kelas XI-2 mengirim ke kelas X-1", "Ditolak: wali kelas XI-2 hanya boleh mengirim ke kelasnya sendiri", L.bolehKirim(D, "Guru", "XI-2", { sasaran: "kelas", nilai: "X-1" }).pesan);
+  add("E6", "Pengecualian", "Kakak-adik (S12 XI-2 & S23 XII-1) satu wali W12: P1 dikirim sekali", "1", L.sasaran(D, P("P1")).filter(w => w === "W12").length);
+  add("E7", "Pengecualian", "Konfirmasi Hadir tapi tidak datang / datang tanpa konfirmasi", "W13 / W14", `${r.konf_tapi_absen.join(",")} / ${r.datang_tanpa_konf.join(",")}`);
+  return out;
+};
+
+
+const HERO = "<div class=\"hero\"><h1>Pengumuman sampai serentak, sekolah tahu siapa yang belum membaca</h1><p>Modul Komunikasi &amp; Pengumuman \u00b7 SIAP Sekolah \u00b7 Paket Awal \u00b7 contoh SMA fiktif</p></div>";
+// ===== Tampilan prototipe (tanpa server, tanpa penyimpanan, tanpa AI) =====
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = s => document.querySelector(s);
+const WN = id => (D.wali.find(w => w.id === id) || { nama: id }).nama;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sasTeks = p => p.sasaran === "sekolah" ? "Seluruh sekolah" : p.sasaran === "angkatan" ? "Angkatan " + p.nilai : p.sasaran === "kelas" ? "Kelas " + p.nilai : "Satu wali (" + p.nilai + ")";
+const tgl = s => { const d = L.T(s); return d.toLocaleDateString("id-ID", { day: "numeric", month: "short" }) + " " + String(d.getHours()).padStart(2, "0") + "." + String(d.getMinutes()).padStart(2, "0"); };
+const tglD = d => d.toLocaleDateString("id-ID", { day: "numeric", month: "short" }) + " " + String(d.getHours()).padStart(2, "0") + "." + String(d.getMinutes()).padStart(2, "0");
+const badge = v => `<span class="bd ${v >= 80 ? "g" : v >= 60 ? "y" : "r"}">${String(v).replace(".", ",")}%</span>`;
+const fmt = v => String(v).replace(".", ",");
+let layar = "beranda", waliAktif = "W12", pilihP = "P1";
+function beranda() {
+  const t = L.total(D), r = L.rapat(D);
+  const belumSemua = new Set(); D.pengumuman.forEach(p => L.hitung(D, p).belum.forEach(w => belumSemua.add(w)));
+  let rows = D.pengumuman.map(p => { const h = L.hitung(D, p); return `<tr><td><b>${p.id}</b> ${esc(p.judul)}${p.ralat_dari ? ' <span class="tag">ralat</span>' : ""}</td><td>${sasTeks(p)}</td><td>${h.penerima}</td><td>${h.dibaca24}</td><td>${badge(h.pct24)}</td><td><button class="lnk" onclick="pilihP='${p.id}';go('notif')">${h.belum.length} belum</button></td></tr>`; }).join("");
+  return `<h2>Beranda ringkasan</h2><p class="sub">${esc(D.sekolah)} · acuan hitung ${tgl(D.acuan)} (contoh)</p>
+  <div class="kpi"><div><small>Dibaca dalam 24 jam (semua pengumuman)</small><b>${fmt(t.pct24)}%</b><em>${t.dibaca24} dari ${t.penerima} kiriman</em></div>
+  <div><small>Wali belum membaca (minimal 1 pengumuman)</small><b>${belumSemua.size}</b><em>perlu disapa wali kelas</em></div>
+  <div><small>Hadir rapat wali XI-2 (21 Nov)</small><b>${fmt(r.pct_hadir)}%</b><em>${r.hadir} dari ${r.diundang} diundang</em></div>
+  <div><small>Konfirmasi rapat</small><b>${r.konf_hadir}/${r.konf_tidak}/${r.konf_belum}</b><em>Hadir / Tidak / Belum jawab</em></div></div>
+  <div class="card"><h3>Pengumuman terkirim</h3><div class="tw"><table><tr><th>Pengumuman</th><th>Sasaran</th><th>Penerima</th><th>Dibaca ≤ 24 jam</th><th>%</th><th>Tindak lanjut</th></tr>${rows}</table></div>
+  <p class="note">Rumus: % dibaca 24 jam = wali yang membuka pengumuman paling lambat 24 jam setelah dikirim ÷ jumlah wali penerima × 100. Buka ganda dihitung sekali.</p></div>
+  <div class="card"><h3>Rapat wali XI-2 · daftar hadir otomatis</h3><p>Konfirmasi Hadir tapi tidak datang: <b>${r.konf_tapi_absen.map(WN).join(", ") || "-"}</b> · Datang tanpa konfirmasi: <b>${r.datang_tanpa_konf.map(WN).join(", ") || "-"}</b></p>
+  <p class="note">Pembanding: ${esc(D.rapat_lalu.judul)} ${D.rapat_lalu.hadir}/${D.rapat_lalu.diundang} = ${fmt(r.pct_lalu)}%. Selisih ${fmt(r.selisih_poin)} poin. Angka contoh, bukan hasil sekolah nyata.</p></div>`;
+}
+function data() {
+  const k = $("#fk") ? $("#fk").value : "";
+  const rows = D.siswa.filter(s => !k || s.kelas === k).map(s => { const kak = D.siswa.filter(x => x.wali === s.wali).length > 1; return `<tr class="${s.status !== "aktif" ? "mut" : ""}"><td>${s.id}</td><td>${esc(s.nama)}</td><td>${s.kelas}</td><td>${esc(WN(s.wali))} <small>${s.wali}</small>${kak ? ' <span class="tag">kakak-adik</span>' : ""}</td><td>${s.status === "aktif" ? "Aktif" : "Mutasi " + s.tgl_keluar}</td></tr>`; }).join("");
+  return `<h2>Data siswa & wali</h2><p class="sub">${D.siswa.length} siswa · ${D.wali.length} wali · data induk yang sama dipakai semua modul SIAP (contoh fiktif)</p>
+  <div class="card"><label>Saring kelas <select id="fk" onchange="render()"><option value="">Semua</option>${D.kelas.map(c => `<option ${c.kelas === k ? "selected" : ""}>${c.kelas}</option>`).join("")}</select></label>
+  <div class="tw"><table><tr><th>ID</th><th>Nama siswa</th><th>Kelas</th><th>Wali</th><th>Status</th></tr>${rows}</table></div>
+  <p class="note">Kontak wali disimpan sebagai penanda "[contoh WA wali …]". Versi demo tidak memuat NIK, NISN, KK, atau foto anak.</p></div>`;
+}
+function form() {
+  const P3 = D.pengumuman.find(p => p.id === "P3");
+  const ck = L.sasaran(D, P3).map(w => `<label class="ck"><input type="checkbox" ${D.hadir.includes(w) ? "checked" : ""} onchange="toggleHadir('${w}',this.checked)"> ${esc(WN(w))} <small>(${D.konfirmasi[w]})</small></label>`).join("");
+  return `<h2>Form TU / guru</h2><p class="sub">Buat pengumuman atau undangan rapat. Jumlah penerima dihitung otomatis.</p>
+  <div class="card grid2"><div>
+  <label>Masuk sebagai <select id="fp" onchange="pratinjau()"><option value="TU">TU</option><option value="Guru">Wali kelas XI-2</option><option>Kepala Sekolah</option></select></label>
+  <label>Judul <input id="fj" placeholder="contoh: Libur akhir semester mulai 19 Desember"></label>
+  <label>Jenis <select id="fe" onchange="pratinjau()"><option value="info">Pengumuman</option><option value="rapat">Undangan rapat (dengan konfirmasi hadir)</option></select></label>
+  <label id="lr" style="display:none">Tanggal & jam rapat <input id="fr" type="datetime-local"></label>
+  <label>Sasaran <select id="fs" onchange="isiNilai();pratinjau()"><option value="sekolah">Seluruh sekolah</option><option value="angkatan">Satu angkatan</option><option value="kelas">Satu kelas</option><option value="wali">Satu wali</option></select></label>
+  <label>Pilihan <select id="fn" onchange="pratinjau()"></select></label>
+  <button class="btn" onclick="kirim()">Kirim (contoh)</button><div id="fo" class="msg"></div></div>
+  <div><div class="prev"><small>Pratinjau</small><b id="pv">-</b><span id="pv2"></span></div><p class="note">Kirim lewat notifikasi aplikasi. Pengingat WhatsApp di Paket Awal berupa tautan pesan siap kirim; kirim otomatis lewat WhatsApp Business API masuk Paket Tumbuh (biaya per pesan dari Meta, cek tarif terbaru).</p></div></div>
+  <div class="card"><h3>Centang hadir rapat XI-2 (dilakukan di lokasi rapat)</h3><div class="cks">${ck}</div><p class="note">Persentase hadir di beranda berubah setelah dicentang. Keputusan tindak lanjut tetap di wali kelas.</p></div>`;
+}
+function isiNilai() {
+  const s = $("#fs").value, n = $("#fn");
+  const ops = s === "angkatan" ? ["X", "XI", "XII"] : s === "kelas" ? D.kelas.map(k => k.kelas) : s === "wali" ? D.wali.map(w => w.id) : [""];
+  n.innerHTML = ops.map(o => `<option value="${o}">${s === "wali" ? o + " · " + esc(WN(o)) : o || "(seluruh sekolah)"}</option>`).join("");
+}
+function draf() { return { id: "P" + (D.pengumuman.length + 1), judul: $("#fj").value, sasaran: $("#fs").value, nilai: $("#fs").value === "sekolah" ? "" : $("#fn").value, jenis: $("#fe").value, rapat: $("#fr").value, pengirim: $("#fp").value, kirim: D.acuan }; }
+function pratinjau() { $("#lr").style.display = $("#fe").value === "rapat" ? "block" : "none"; const p = draf(); $("#pv").textContent = L.sasaran(D, p).length + " wali akan menerima"; $("#pv2").textContent = sasTeks(p); }
+function kirim() {
+  const p = draf(), e = L.validasi(p), o = $("#fo");
+  if (e.length) { o.className = "msg err"; o.textContent = e.join(" · "); return; }
+  const a = L.bolehKirim(D, p.pengirim, "XI-2", p);
+  if (!a.ok) { o.className = "msg err"; o.textContent = a.pesan; return; }
+  D.pengumuman.push(p); o.className = "msg ok"; o.textContent = `Terkirim ke ${L.sasaran(D, p).length} wali (contoh, tidak ada pesan sungguhan). Pengumuman kini dikunci.`;
+}
+function toggleHadir(w, c) { if (c && !D.hadir.includes(w)) D.hadir.push(w); if (!c) D.hadir = D.hadir.filter(x => x !== w); }
+function wali() {
+  const ps = D.pengumuman.filter(p => L.sasaran(D, p).includes(waliAktif));
+  const anak = L.anakWali(D, waliAktif).map(s => `${esc(s.nama)} (${s.kelas}${s.status !== "aktif" ? ", mutasi" : ""})`).join(", ");
+  const it = ps.map(p => { const h = L.hitung(D, p), sd = waliAktif in h.first; return `<div class="pi ${sd ? "" : "unread"}"><div><b>${esc(p.judul)}</b><small>${esc(p.pengirim)} · ${tgl(p.kirim)}</small></div>
+    ${sd ? `<span class="ok2">✓ dibaca ${tglD(h.first[waliAktif])}</span>` : `<button class="btn sm" onclick="baca('${p.id}')">Buka</button>`}
+    ${p.jenis === "rapat" && p.id === "P3" ? `<div class="kf">Konfirmasi: <b>${D.konfirmasi[waliAktif] || "-"}</b> <button class="lnk" onclick="konf('Hadir')">Hadir</button> <button class="lnk" onclick="konf('Tidak')">Tidak</button></div>` : ""}</div>`; }).join("") || "<p>Belum ada pengumuman.</p>";
+  return `<h2>Layar wali murid</h2><p class="sub">Tampilan di ponsel wali. Wali hanya melihat pengumuman untuk anaknya.</p>
+  <label>Lihat sebagai <select onchange="waliAktif=this.value;render()">${D.wali.map(w => `<option value="${w.id}" ${w.id === waliAktif ? "selected" : ""}>${w.id} · ${esc(w.nama)}</option>`).join("")}</select></label>
+  <div class="phone"><div class="ph-top">SIAP Sekolah · Wali</div><p class="anak">Anak: ${anak}</p>${it}
+  <button class="lnk" onclick="cobaLain()">Coba buka pengumuman kelas lain</button><div id="wo" class="msg"></div></div>`;
+}
+function baca(id) { D.baca.push({ p: id, w: waliAktif, t: D.acuan }); render(); }
+function konf(v) { if (waliAktif in D.konfirmasi) D.konfirmasi[waliAktif] = v; render(); }
+function cobaLain() { const p = D.pengumuman.find(x => !L.sasaran(D, x).includes(waliAktif)); const o = $("#wo"); if (!p) { o.textContent = "Semua pengumuman memang untuk wali ini."; return; } const r = L.bolehLihat(D, waliAktif, p); o.className = "msg " + (r.ok ? "ok" : "err"); o.textContent = r.pesan + " (" + p.id + ")"; }
+function notif() {
+  const p = D.pengumuman.find(x => x.id === pilihP) || D.pengumuman[0], h = L.hitung(D, p);
+  const bl = h.belum.map(w => `<tr><td>${w}</td><td>${esc(WN(w))}</td><td>${L.anakWali(D, w).map(s => s.kelas).join(", ")}</td><td><button class="lnk" onclick="this.textContent='Tautan pesan disiapkan (contoh, tidak terkirim)'">Siapkan pengingat WhatsApp</button></td></tr>`).join("") || "<tr><td colspan=4>Semua sudah membaca.</td></tr>";
+  const log = [...D.baca].sort((a, b) => a.t < b.t ? 1 : -1).slice(0, 12).map(b => `<li><b>${esc(WN(b.w))}</b> membuka ${b.p} · ${tgl(b.t)}</li>`).join("");
+  return `<h2>Notifikasi & tindak lanjut</h2><p class="sub">Siapa yang belum membaca, per pengumuman.</p>
+  <label>Pengumuman <select onchange="pilihP=this.value;render()">${D.pengumuman.map(x => `<option value="${x.id}" ${x.id === p.id ? "selected" : ""}>${x.id} · ${esc(x.judul)}</option>`).join("")}</select></label>
+  <div class="card"><h3>Belum membaca: ${h.belum.length} dari ${h.penerima}</h3><div class="tw"><table><tr><th>ID</th><th>Wali</th><th>Kelas anak</th><th>Aksi</th></tr>${bl}</table></div></div>
+  <div class="card"><h3>Aktivitas terbaru</h3><ul class="log">${log}</ul><p class="note">Buka ganda tetap tercatat di log, tetapi dihitung sekali di persentase.</p></div>`;
+}
+function uji() {
+  const u = L.uji(D), n = u.filter(x => x.lulus).length;
+  return `<h2>Daftar uji</h2><p class="sub">${n} dari ${u.length} lulus · dijalankan langsung oleh JavaScript pada data contoh awal</p>
+  <div class="card"><div class="tw"><table><tr><th>No</th><th>Jenis</th><th>Uji</th><th>Diharapkan</th><th>Hasil</th><th></th></tr>${u.map(x => `<tr><td>${x.no}</td><td>${x.jenis}</td><td>${esc(x.nama)}</td><td>${esc(x.harap)}</td><td>${esc(x.dapat)}</td><td>${x.lulus ? '<span class="bd g">Lulus</span>' : '<span class="bd r">Gagal</span>'}</td></tr>`).join("")}</table></div>
+  <p class="note">Bila data diubah lewat layar lain (centang hadir, buka pengumuman), muat ulang halaman untuk kembali ke data awal.</p></div>`;
+}
+const SCR = { beranda, data, form, wali, notif, uji };
+function go(s) { layar = s; render(); window.scrollTo(0, 0); }
+function render() {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.s === layar));
+  $("#main").innerHTML = HERO + SCR[layar]();
+  if (layar === "form") { isiNilai(); pratinjau(); }
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.s));
+window.__uji = () => L.uji(JSON.parse(document.getElementById("data").textContent));
+render();
+
+
+
+
+render();
+</script></body></html>
